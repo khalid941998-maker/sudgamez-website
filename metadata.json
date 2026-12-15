@@ -1,0 +1,6 @@
+{
+  "name": "SUDGAMEZ - Independent Mobile Game Studio",
+  "description": "Official website of SUDGAMEZ, an independent mobile game development studio from Sudan. Creators of BILLI – Sudanese Marble Duel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
