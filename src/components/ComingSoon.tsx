@@ -1,117 +1,77 @@
-import React, { useState } from 'react';
-import { Sparkles, Bell, Check, Clock, ChevronRight } from 'lucide-react';
-import { UPCOMING_GAMES } from '../data/content';
+import React from 'react';
+import { motion } from 'motion/react';
+import { Sparkles, ArrowLeft } from 'lucide-react';
+import { STUDIO_DETAILS } from '../data/content';
+import { GlassMarble, MeroiticPyramidBackdrop } from './Decorations';
 
 export const ComingSoon: React.FC = () => {
-  const [notifiedGames, setNotifiedGames] = useState<Record<string, boolean>>({});
-
-  const handleNotifyToggle = (gameId: string) => {
-    setNotifiedGames((prev) => ({
-      ...prev,
-      [gameId]: !prev[gameId],
-    }));
-  };
-
   return (
-    <section id="coming-soon" className="py-20 lg:py-28 bg-[#090d14] border-t border-b border-slate-800/80 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mb-12 max-w-3xl space-y-2">
-          <div className="text-xs font-bold tracking-widest text-amber-400 uppercase">
-            In The Pipeline
+    <section
+      id="coming-soon"
+      className="relative py-20 sm:py-28 bg-[#070f1e] border-t border-b border-amber-400/15 overflow-hidden"
+    >
+      {/* أفق مروي في الخلفية */}
+      <MeroiticPyramidBackdrop className="absolute inset-x-0 bottom-0 w-full h-[280px] opacity-45 pointer-events-none" />
+
+      {/* هالة وسطية */}
+      <div
+        aria-hidden="true"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[260px] bg-amber-400/10 blur-[110px] pointer-events-none rounded-full"
+      />
+
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="relative text-center space-y-6 py-8 sm:py-12"
+        >
+          {/* شعار الغموض التفاعلي (بدون ذكر أي أسماء ألعاب غير معلنة) */}
+          <div className="relative mx-auto w-28 h-28 flex items-center justify-center mb-4">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 rounded-full border border-dashed border-amber-400/40 animate-orbit-slow"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-3 rotate-45 rounded-2xl bg-gradient-to-br from-amber-400/20 to-sky-500/10 border border-amber-400/45 shadow-[0_0_30px_rgba(245,184,46,0.2)]"
+            />
+            <span className="relative font-display font-black text-4xl text-amber-300 select-none">
+              ؟
+            </span>
+
+            <div className="hidden sm:block absolute -top-2 -right-8 animate-float-slow pointer-events-none">
+              <GlassMarble variant="nile" size={28} />
+            </div>
+            <div className="hidden sm:block absolute -bottom-2 -left-8 animate-float-reverse pointer-events-none">
+              <GlassMarble variant="ruby" size={26} />
+            </div>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-            Upcoming Games from <span className="text-amber-400">SUDGAMEZ</span>
+
+          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-amber-400">
+            <Sparkles className="w-4 h-4" />
+            <span>الألعاب القادمة</span>
+          </div>
+
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight">
+            {STUDIO_DETAILS.comingSoonTitle}
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base">
-            Exploring fresh narratives, folklore puzzles, and high-energy arcade experiences currently in concept and pre-production.
+
+          <p className="text-base sm:text-xl text-slate-200 max-w-2xl mx-auto leading-[1.85] font-body">
+            {STUDIO_DETAILS.comingSoonText}
           </p>
-        </div>
 
-        {/* Upcoming Games Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {UPCOMING_GAMES.map((game, index) => {
-            const isNotified = notifiedGames[game.id];
-            return (
-              <div
-                key={game.id}
-                className="bg-[#111722] border border-slate-800 hover:border-amber-500/30 rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 shadow-lg"
-              >
-                <div className="space-y-4">
-                  {/* Clean unboxed metadata strip */}
-                  <div className="flex items-center justify-between text-xs text-slate-400">
-                    <span className="font-mono text-amber-400 font-semibold">
-                      0{index + 1}
-                    </span>
-                    <div className="flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-slate-500" />
-                      <span className="text-slate-300 font-medium">{game.stage}</span>
-                      <span className="text-slate-600" aria-hidden="true">·</span>
-                      <span className="text-slate-400">{game.targetPlatform}</span>
-                    </div>
-                  </div>
-
-                  {/* Title & Arabic Lockup */}
-                  <div>
-                    <h3 className="font-display text-xl font-bold text-white group-hover:text-amber-400 transition-colors">
-                      {game.title}
-                    </h3>
-                    {game.arabicTitle && (
-                      <span className="text-xs text-amber-300/80 font-medium font-body" dir="rtl">
-                        {game.arabicTitle}
-                      </span>
-                    )}
-                    <div className="text-xs text-slate-400 mt-1">
-                      {game.genre}
-                    </div>
-                  </div>
-
-                  {/* Synopsis */}
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    {game.synopsis}
-                  </p>
-
-                  {/* Highlights list */}
-                  <div className="space-y-1.5 pt-2 border-t border-slate-800/80">
-                    <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-                      Planned Highlights
-                    </div>
-                    {game.highlights.map((h) => (
-                      <div key={h} className="text-xs text-slate-300 flex items-start gap-2">
-                        <span className="text-amber-400 mt-0.5">•</span>
-                        <span>{h}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Footer Action: Wishlist / Stay Updated */}
-                <div className="pt-6 mt-6 border-t border-slate-800/80">
-                  <button
-                    onClick={() => handleNotifyToggle(game.id)}
-                    className={`w-full py-2 px-3 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-2 ${
-                      isNotified
-                        ? 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-300'
-                        : 'bg-slate-800 hover:bg-slate-750 border border-slate-700/80 text-slate-300 hover:text-white'
-                    }`}
-                  >
-                    {isNotified ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
-                        <span>Interest Registered</span>
-                      </>
-                    ) : (
-                      <>
-                        <Bell className="w-3.5 h-3.5 text-amber-400" />
-                        <span>Notify Me on Beta Release</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+          <div className="pt-3 flex justify-center">
+            <a
+              href="#contact"
+              className="btn-game-navy min-h-[50px] px-8 py-3 rounded-2xl text-amber-300 hover:text-amber-200 border border-amber-400/35 hover:border-amber-400/70 font-display font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2.5"
+            >
+              <span>تابعنا وتواصل معنا</span>
+              <ArrowLeft className="w-4 h-4" />
+            </a>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

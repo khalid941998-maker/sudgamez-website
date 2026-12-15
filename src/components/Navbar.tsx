@@ -1,77 +1,83 @@
 import React, { useState } from 'react';
-import { Menu, X, Download } from 'lucide-react';
+import { Menu, X, Gamepad2 } from 'lucide-react';
+import { STUDIO_DETAILS } from '../data/content';
 
-interface NavbarProps {
-  onOpenApkModal: () => void;
-  onOpenPlayBilli: () => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ onOpenApkModal, onOpenPlayBilli }) => {
+export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { label: 'Our Game', href: '#our-game' },
-    { label: 'About', href: '#about' },
-    { label: 'Coming Soon', href: '#coming-soon' },
-    { label: 'Sponsors', href: '#sponsors' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'الرئيسية', href: '#hero' },
+    { label: 'ألعابنا', href: '#our-game' },
+    { label: 'عن الاستوديو', href: '#about' },
+    { label: 'القادم', href: '#coming-soon' },
+    { label: 'الرعاية', href: '#sponsors' },
+    { label: 'تواصل معنا', href: '#contact' },
   ];
 
+  const handleNavClick = () => {
+    setMobileMenuOpen(false);
+  };
+
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#0b0f15]/90 backdrop-blur-md border-b border-slate-800/80">
+    <header className="sticky top-0 z-40 w-full bg-[#050a14]/88 backdrop-blur-md border-b border-amber-400/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-8 h-16">
-          {/* Zone 1: Single text element wordmark */}
+          {/* المنطقة 1: شعار الاستوديو الرسمي */}
           <a
-            href="#"
-            className="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white whitespace-nowrap shrink-0 hover:text-amber-400 transition-colors"
+            href="#hero"
+            className="flex items-center gap-3 shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-xl"
           >
-            SUDGAMEZ<span className="text-amber-400">.</span>
+            <div className="relative p-0.5 rounded-xl bg-gradient-to-tr from-emerald-500/50 via-amber-400/70 to-red-500/50 shadow-md transition-transform duration-200 group-hover:scale-105">
+              <img
+                src={STUDIO_DETAILS.logoUrl}
+                alt="شعار SUDGAMEZ الرسمي"
+                className="w-9 h-9 rounded-[10px] object-contain bg-[#08101e]"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <span
+              dir="ltr"
+              className="font-display font-black text-xl tracking-wider text-white whitespace-nowrap shrink-0 group-hover:text-amber-400 transition-colors"
+            >
+              {STUDIO_DETAILS.brandName}
+            </span>
           </a>
 
-          {/* Zone 2: 4–5 clean single-line text navigation links */}
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          {/* المنطقة 2: روابط التنقل النصية */}
+          <nav
+            aria-label="التنقل الرئيسي"
+            className="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-300"
+          >
             {navLinks.map((link) => (
               <a
-                key={link.label}
+                key={link.href}
                 href={link.href}
-                className="hover:text-amber-400 transition-colors whitespace-nowrap shrink-0 hover:underline decoration-amber-400/50 underline-offset-8"
+                className="hover:text-amber-400 transition-colors whitespace-nowrap shrink-0 hover:underline decoration-amber-400/70 underline-offset-8 py-1"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          {/* Zone 3: 1 primary action */}
-          <div className="hidden sm:flex items-center gap-3 shrink-0">
-            <button
-              onClick={onOpenPlayBilli}
-              className="px-3.5 py-1.5 text-xs font-semibold text-amber-300 hover:text-white border border-amber-500/30 hover:border-amber-400 rounded-lg transition-colors whitespace-nowrap shrink-0"
+          {/* المنطقة 3: زر اللعب/الألعاب الرئيسي */}
+          <div className="hidden sm:flex items-center shrink-0">
+            <a
+              href="#our-game"
+              className="btn-game-gold px-5 py-2 rounded-xl text-slate-950 font-display font-extrabold text-xs sm:text-sm whitespace-nowrap shrink-0 inline-flex items-center gap-2"
             >
-              Play Web Teaser
-            </button>
-            <button
-              onClick={onOpenApkModal}
-              className="px-4 py-2 text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 rounded-lg transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 shadow-md shadow-amber-500/20"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Download APK</span>
-            </button>
+              <Gamepad2 className="w-4 h-4" />
+              <span>اكتشف ألعابنا</span>
+            </a>
           </div>
 
-          {/* Mobile Menu Button for Android/touch screens */}
-          <div className="flex sm:hidden items-center gap-2">
+          {/* زر القائمة للهواتف */}
+          <div className="flex lg:hidden items-center">
             <button
-              onClick={onOpenApkModal}
-              className="px-3 py-1.5 text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 rounded-lg transition-colors whitespace-nowrap shrink-0 flex items-center gap-1"
-            >
-              <Download className="w-3 h-3" />
-              <span>APK</span>
-            </button>
-            <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
-              aria-label="Toggle navigation menu"
+              className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-100 hover:text-amber-400 rounded-xl bg-[#0c172b] border border-amber-400/25 transition-colors cursor-pointer"
+              aria-label={mobileMenuOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -79,42 +85,29 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenApkModal, onOpenPlayBilli 
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* قائمة الهواتف */}
       {mobileMenuOpen && (
-        <div className="sm:hidden border-b border-slate-800 bg-[#0d121b] px-4 py-4 space-y-3">
-          <nav className="flex flex-col space-y-2.5">
+        <div className="lg:hidden border-b border-amber-400/20 bg-[#081121] px-4 py-4 space-y-3 shadow-2xl">
+          <nav className="grid grid-cols-2 gap-2.5" aria-label="قائمة الجوال">
             {navLinks.map((link) => (
               <a
-                key={link.label}
+                key={link.href}
                 href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors"
+                onClick={handleNavClick}
+                className="px-3.5 py-3 min-h-[44px] flex items-center rounded-xl text-sm font-semibold text-slate-200 hover:text-amber-400 bg-[#0e1b33] border border-slate-800 hover:border-amber-400/40 transition-colors"
               >
                 {link.label}
               </a>
             ))}
           </nav>
-          <div className="pt-3 border-t border-slate-800 flex flex-col gap-2">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenPlayBilli();
-              }}
-              className="w-full py-2.5 px-4 text-xs font-semibold text-center text-amber-300 border border-amber-500/30 rounded-lg bg-amber-500/5 hover:bg-amber-500/10 transition-colors"
-            >
-              Play BILLI Online Demo
-            </button>
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenApkModal();
-              }}
-              className="w-full py-2.5 px-4 text-xs font-bold text-center text-slate-950 bg-amber-400 rounded-lg hover:bg-amber-300 transition-colors flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Download BILLI APK (24.8 MB)</span>
-            </button>
-          </div>
+          <a
+            href="#our-game"
+            onClick={handleNavClick}
+            className="btn-game-gold w-full py-3 px-4 min-h-[48px] rounded-xl text-slate-950 font-display font-extrabold text-sm flex items-center justify-center gap-2"
+          >
+            <Gamepad2 className="w-4 h-4" />
+            <span>اكتشف ألعابنا</span>
+          </a>
         </div>
       )}
     </header>

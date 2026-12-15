@@ -1,343 +1,361 @@
 import React, { useState } from 'react';
-import { Play, Download, Maximize2, X, ChevronLeft, ChevronRight, Layers, ShieldCheck, Flame, Cpu, Users } from 'lucide-react';
+import { motion } from 'motion/react';
+import {
+  Download,
+  Star,
+  Smartphone,
+  Maximize2,
+  X,
+  ChevronRight,
+  ChevronLeft,
+  Gamepad2,
+} from 'lucide-react';
 import { BILLI_GAME } from '../data/content';
+import { GlassMarble, SudaneseGeometricDivider } from './Decorations';
 
 interface OurGameProps {
-  onOpenPlayBilli: () => void;
   onOpenApkModal: () => void;
 }
 
-export const OurGame: React.FC<OurGameProps> = ({ onOpenPlayBilli, onOpenApkModal }) => {
-  const [activeScreenshotIdx, setActiveScreenshotIdx] = useState<number | null>(null);
-  const [activeTab, setActiveTab] = useState<'overview' | 'features' | 'heritage'>('overview');
+export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
+  const [selectedShotIdx, setSelectedShotIdx] = useState(0);
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [activeModeIdx, setActiveModeIdx] = useState(0);
 
-  const openLightbox = (index: number) => {
-    setActiveScreenshotIdx(index);
+  const secondaryShotIdx = (selectedShotIdx + 1) % BILLI_GAME.screenshots.length;
+
+  const handleNext = () => {
+    if (lightboxIdx === null) return;
+    setLightboxIdx((lightboxIdx + 1) % BILLI_GAME.screenshots.length);
   };
 
-  const closeLightbox = () => {
-    setActiveScreenshotIdx(null);
-  };
-
-  const nextScreenshot = () => {
-    if (activeScreenshotIdx === null) return;
-    setActiveScreenshotIdx((activeScreenshotIdx + 1) % BILLI_GAME.screenshots.length);
-  };
-
-  const prevScreenshot = () => {
-    if (activeScreenshotIdx === null) return;
-    setActiveScreenshotIdx(
-      (activeScreenshotIdx - 1 + BILLI_GAME.screenshots.length) % BILLI_GAME.screenshots.length
-    );
+  const handlePrev = () => {
+    if (lightboxIdx === null) return;
+    setLightboxIdx((lightboxIdx - 1 + BILLI_GAME.screenshots.length) % BILLI_GAME.screenshots.length);
   };
 
   return (
-    <section id="our-game" className="py-20 lg:py-28 bg-[#090d14] border-t border-b border-slate-800/80 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div className="space-y-2">
-            <div className="text-xs font-bold tracking-widest text-amber-400 uppercase">
-              Flagship Release
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-              BILLI – <span className="text-amber-400">Sudanese Marble Duel</span>
-            </h2>
-            <p className="text-slate-400 text-sm sm:text-base max-w-2xl">
-              From the sandy courtyards of Omdurman and Khartoum to modern touchscreen duels.
-            </p>
-          </div>
+    <section
+      id="our-game"
+      className="relative py-20 sm:py-28 lg:py-32 bg-billi-arena overflow-hidden"
+    >
+      <SudaneseGeometricDivider className="mb-12 sm:mb-16" />
 
-          <div className="flex items-center gap-3 shrink-0">
-            <button
-              onClick={onOpenPlayBilli}
-              className="px-4 py-2.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors flex items-center gap-2 shadow-md shadow-amber-500/20"
-            >
-              <Play className="w-3.5 h-3.5 fill-current" />
-              <span>Play Web Sandbox</span>
-            </button>
-            <button
-              onClick={onOpenApkModal}
-              className="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors flex items-center gap-2"
-            >
-              <Download className="w-3.5 h-3.5 text-amber-400" />
-              <span>Download APK</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Game Hero Spotlight Card */}
-        <div className="bg-[#111722] border border-amber-500/20 rounded-2xl p-6 sm:p-8 lg:p-10 mb-12 shadow-xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* App Icon & Quick Snapshot */}
-            <div className="lg:col-span-4 flex flex-col items-center text-center p-6 bg-[#0c1017] border border-slate-800/80 rounded-xl">
-              <div className="relative mb-5 group">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* المسرح الرئيسي لعرض لعبة BILLI */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+          {/* العمود الأيمن (في RTL): العنوان، القصة السودانية، أوضاع اللعب، وزر التحميل البارز */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 space-y-7 text-right"
+          >
+            {/* قفل أيقونة اللعبة الرسمية والعنوان */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
+              <div className="relative shrink-0 self-start">
+                <div
+                  aria-hidden="true"
+                  className="absolute -inset-2 rounded-3xl bg-sky-500/25 blur-xl"
+                />
                 <img
                   src={BILLI_GAME.iconUrl}
-                  alt="BILLI App Icon"
-                  className="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl object-cover shadow-2xl border-2 border-amber-500/40 group-hover:scale-102 transition-transform duration-300"
+                  alt="أيقونة لعبة BILLI الرسمية"
+                  className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-contain bg-white p-1 border-2 border-amber-400/70 shadow-[0_14px_30px_rgba(14,165,233,0.28)]"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute -bottom-2 -right-2 bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md shadow-md">
-                  Official Icon
-                </div>
               </div>
 
-              <h3 className="font-display text-xl font-bold text-white mb-1">
-                {BILLI_GAME.title}
-              </h3>
-              <p className="text-xs text-amber-300 font-medium mb-3">
-                {BILLI_GAME.subtitle}
-              </p>
-
-              <div className="w-full pt-3 border-t border-slate-800 text-xs text-slate-400 space-y-1.5 font-mono">
-                <div className="flex justify-between">
-                  <span>Version:</span>
-                  <span className="text-slate-200">{BILLI_GAME.version}</span>
+              <div className="space-y-1.5">
+                <div className="text-xs sm:text-sm font-bold text-amber-400 tracking-wide">
+                  إصدارنا الأول · لعبة سودانية أصيلة
                 </div>
-                <div className="flex justify-between">
-                  <span>Download Size:</span>
-                  <span className="text-amber-400">{BILLI_GAME.packageSize}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Platform:</span>
-                  <span className="text-slate-200">Android 6.0+</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Category:</span>
-                  <span className="text-slate-200">Physics Sports / Duel</span>
-                </div>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-black text-white leading-[1.18] tracking-tight">
+                  <span className="text-sky-400">BILLI</span>{' '}
+                  <span className="text-amber-400">–</span>{' '}
+                  <span>تحدي البِلّي السوداني</span>
+                </h2>
               </div>
             </div>
 
-            {/* Narrative & Tabbed Deep Dive */}
-            <div className="lg:col-span-8 space-y-6">
-              {/* Segmented Tab Controls */}
-              <div className="flex items-center gap-1.5 p-1 bg-[#090d14] border border-slate-800 rounded-xl max-w-md">
-                <button
-                  onClick={() => setActiveTab('overview')}
-                  className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold transition-colors ${
-                    activeTab === 'overview'
-                      ? 'bg-amber-400 text-slate-950 shadow-sm'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
+            {/* الوصف العربي الكامل كما هو بدون تعديل أو اختصار */}
+            <div className="space-y-3.5 text-base sm:text-lg text-slate-200 leading-[1.85] font-body border-r-2 border-amber-400/50 pr-4 sm:pr-5">
+              {BILLI_GAME.descriptionParagraphs.map((paragraph, idx) => (
+                <p
+                  key={idx}
+                  className={
+                    idx === 0
+                      ? 'font-display font-extrabold text-amber-300 text-lg sm:text-xl'
+                      : ''
+                  }
                 >
-                  Overview
-                </button>
-                <button
-                  onClick={() => setActiveTab('features')}
-                  className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold transition-colors ${
-                    activeTab === 'features'
-                      ? 'bg-amber-400 text-slate-950 shadow-sm'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Gameplay Features
-                </button>
-                <button
-                  onClick={() => setActiveTab('heritage')}
-                  className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold transition-colors ${
-                    activeTab === 'heritage'
-                      ? 'bg-amber-400 text-slate-950 shadow-sm'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Sudanese Heritage
-                </button>
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+
+            {/* مستعرض أوضاع اللعب التفاعلي داخل BILLI */}
+            <div className="space-y-3 pt-1">
+              <div className="flex items-center gap-2 text-xs font-bold text-sky-300">
+                <Gamepad2 className="w-4 h-4 text-amber-400" />
+                <span>أوضاع اللعب داخل BILLI</span>
               </div>
 
-              {/* Tab 1: Overview */}
-              {activeTab === 'overview' && (
-                <div className="space-y-4 animate-in fade-in duration-200">
-                  <p className="text-slate-200 text-base leading-relaxed">
-                    {BILLI_GAME.description}
-                  </p>
-                  <p className="text-slate-400 text-sm leading-relaxed">
-                    Designed from the ground up for Android mobile hardware, BILLI features tactile aiming, genuine sand-friction calculations, and zero battery-draining bloat. Play solo against adaptive AI or duel a friend on the same screen.
-                  </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
-                    <div className="p-3 bg-[#0c1017] border border-slate-800 rounded-lg">
-                      <div className="text-[11px] text-slate-400 uppercase">Engine</div>
-                      <div className="text-sm font-semibold text-white">Custom 2D/3D Hybrid</div>
-                    </div>
-                    <div className="p-3 bg-[#0c1017] border border-slate-800 rounded-lg">
-                      <div className="text-[11px] text-slate-400 uppercase">Framerate</div>
-                      <div className="text-sm font-semibold text-emerald-400">Locked 60 FPS</div>
-                    </div>
-                    <div className="p-3 bg-[#0c1017] border border-slate-800 rounded-lg col-span-2 sm:col-span-1">
-                      <div className="text-[11px] text-slate-400 uppercase">Connection</div>
-                      <div className="text-sm font-semibold text-amber-300">100% Offline Capable</div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Tab 2: Features */}
-              {activeTab === 'features' && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 animate-in fade-in duration-200">
-                  {BILLI_GAME.features.slice(0, 4).map((f) => (
-                    <div
-                      key={f.title}
-                      className="p-3.5 bg-[#0c1017] border border-slate-800 rounded-xl space-y-1"
+              <div className="flex flex-wrap gap-2">
+                {BILLI_GAME.modesFromGame.map((mode, idx) => {
+                  const isActive = activeModeIdx === idx;
+                  return (
+                    <button
+                      key={mode.name}
+                      type="button"
+                      onClick={() => setActiveModeIdx(idx)}
+                      className={`px-3.5 py-2 min-h-[40px] rounded-xl font-display font-bold text-xs sm:text-sm transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-sky-500 text-slate-950 shadow-[0_4px_0_#0369a1] -translate-y-0.5'
+                          : 'bg-[#0d192e] text-slate-300 hover:text-white border border-slate-700/80 hover:border-sky-400/50'
+                      }`}
                     >
-                      <div className="text-xs font-bold text-amber-400 flex items-center justify-between">
-                        <span>{f.title}</span>
-                        <span className="text-[10px] text-slate-400 font-normal font-mono">
-                          {f.badge}
-                        </span>
-                      </div>
-                      <p className="text-xs text-slate-300 leading-relaxed">
-                        {f.description}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
+                      {mode.name}
+                    </button>
+                  );
+                })}
+              </div>
 
-              {/* Tab 3: Heritage */}
-              {activeTab === 'heritage' && (
-                <div className="space-y-3 animate-in fade-in duration-200">
-                  <div className="p-4 bg-[#0c1017] border border-slate-800 rounded-xl space-y-2">
-                    <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                      <Flame className="w-4 h-4 text-amber-400" />
-                      <span>The Street Culture of "Billi" (بلي)</span>
-                    </h4>
-                    <p className="text-xs text-slate-300 leading-relaxed">
-                      In Sudan, generations of kids and teenagers gathered at sundown in sandy side-streets to play "Billi". Digging a circular hollow (the "Mormor") into the packed earth, players wagered their finest glass marbles, utilizing specialized knuckle-flick styles like the "Tish" and "Lamm".
-                    </p>
-                    <p className="text-xs text-slate-400 leading-relaxed">
-                      SUDGAMEZ preserves this living tradition with absolute reverence, capturing the authentic audio acoustics of glass colliding and sand scattering.
-                    </p>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Screenshots Gallery Section */}
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
-                In-Game Screenshots & Key Art
-              </h3>
-              <p className="text-xs text-slate-400">
-                Tap any preview to inspect in full resolution
+              <p className="text-xs sm:text-sm text-slate-300 bg-[#081121]/85 border border-slate-800/90 rounded-xl px-4 py-3 leading-relaxed">
+                {BILLI_GAME.modesFromGame[activeModeIdx].detail}
               </p>
             </div>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {BILLI_GAME.screenshots.map((s, idx) => (
-              <div
-                key={s.caption}
-                onClick={() => openLightbox(idx)}
-                className="group relative bg-[#111722] border border-slate-800 hover:border-amber-400/50 rounded-xl overflow-hidden cursor-pointer shadow-lg transition-all duration-200 hover:-translate-y-1"
-              >
-                <div className="aspect-[16/9] w-full overflow-hidden bg-black/50">
-                  <img
-                    src={s.url}
-                    alt={s.caption}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-                <div className="p-3.5 bg-[#0e141f] border-t border-slate-800/80 flex items-center justify-between">
-                  <div>
-                    <div className="text-[11px] font-semibold text-amber-400 uppercase tracking-wider">
-                      {s.category}
-                    </div>
-                    <div className="text-xs text-slate-200 font-medium truncate max-w-[220px]">
-                      {s.caption}
-                    </div>
-                  </div>
-                  <div className="p-1.5 rounded-lg bg-slate-800 text-slate-400 group-hover:text-white group-hover:bg-amber-400 group-hover:text-slate-950 transition-colors">
-                    <Maximize2 className="w-3.5 h-3.5" />
-                  </div>
+            {/* زر التحميل الرئيسي البارز */}
+            <div className="pt-2 space-y-4">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                {BILLI_GAME.apkDownloadUrl ? (
+                  <a
+                    href={BILLI_GAME.apkDownloadUrl}
+                    download
+                    className="btn-game-gold min-h-[56px] px-9 py-4 rounded-2xl text-slate-950 font-display font-black text-base sm:text-lg flex items-center justify-center gap-3"
+                  >
+                    <Download className="w-5 h-5" />
+                    <span>حمّل اللعبة</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={onOpenApkModal}
+                    className="btn-game-gold min-h-[56px] px-9 py-4 rounded-2xl text-slate-950 font-display font-black text-base sm:text-lg flex items-center justify-center gap-3 cursor-pointer"
+                  >
+                    <Download className="w-5 h-5" />
+                    <span>حمّل اللعبة</span>
+                  </button>
+                )}
+
+                <div className="flex items-center justify-center sm:justify-start gap-2 text-xs sm:text-sm text-slate-300">
+                  <Smartphone className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>متوافقة مع هواتف {BILLI_GAME.platform}</span>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
 
-        {/* Lightbox Modal */}
-        {activeScreenshotIdx !== null && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-in fade-in duration-200">
-            <div className="relative w-full max-w-4xl bg-[#111722] border border-slate-700 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
-              {/* Lightbox Header */}
-              <div className="flex items-center justify-between px-6 py-3.5 border-b border-slate-800 bg-[#0d121b]">
-                <div className="text-xs text-slate-300">
-                  <span className="text-amber-400 font-bold mr-2">
-                    {BILLI_GAME.screenshots[activeScreenshotIdx].category}
-                  </span>
-                  <span>{BILLI_GAME.screenshots[activeScreenshotIdx].caption}</span>
-                </div>
-                <button
-                  onClick={closeLightbox}
-                  className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* Lightbox Image Viewport */}
-              <div className="relative bg-black flex items-center justify-center max-h-[75vh] overflow-hidden">
-                <img
-                  src={BILLI_GAME.screenshots[activeScreenshotIdx].url}
-                  alt={BILLI_GAME.screenshots[activeScreenshotIdx].caption}
-                  className="max-h-[70vh] w-auto object-contain select-none"
-                  referrerPolicy="no-referrer"
-                />
-
-                <button
-                  onClick={prevScreenshot}
-                  className="absolute left-3 p-2 rounded-full bg-black/60 hover:bg-amber-400 hover:text-slate-950 text-white transition-colors"
-                  aria-label="Previous image"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-
-                <button
-                  onClick={nextScreenshot}
-                  className="absolute right-3 p-2 rounded-full bg-black/60 hover:bg-amber-400 hover:text-slate-950 text-white transition-colors"
-                  aria-label="Next image"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* Lightbox Footer */}
-              <div className="px-6 py-3 bg-[#0d121b] border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                <span>
-                  Screenshot {activeScreenshotIdx + 1} of {BILLI_GAME.screenshots.length}
-                </span>
+              {/* مساحة مستقبلية لتقييم اللعبة وعدد التنزيلات بدون أرقام غير حقيقية */}
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm text-slate-400 border-t border-slate-800/80">
                 <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => {
-                      closeLightbox();
-                      onOpenPlayBilli();
-                    }}
-                    className="text-amber-400 hover:underline"
-                  >
-                    Play in Web Simulator
-                  </button>
-                  <span>·</span>
-                  <button
-                    onClick={() => {
-                      closeLightbox();
-                      onOpenApkModal();
-                    }}
-                    className="text-slate-300 hover:text-white"
-                  >
-                    Download APK
-                  </button>
+                  <Star className="w-4 h-4 text-amber-400" />
+                  <span>التقييم:</span>
+                  <span className="text-slate-200 font-medium">قريباً بعد الإطلاق الرسمي</span>
+                </div>
+                <span className="hidden sm:inline text-slate-700" aria-hidden="true">·</span>
+                <div className="flex items-center gap-2">
+                  <Download className="w-4 h-4 text-emerald-400" />
+                  <span>عدد التنزيلات:</span>
+                  <span className="text-slate-200 font-medium">قريباً (رابط APK قيد التجهيز)</span>
                 </div>
               </div>
             </div>
-          </div>
-        )}
+          </motion.div>
+
+          {/* العمود الأيسر (في RTL): منصة عرض لقطة الشاشة الحقيقية الضخمة بعمق ثلاثي الأبعاد */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 relative flex flex-col items-center"
+          >
+            {/* المسرح الدائري المحيط باللقطة */}
+            <div className="relative w-full max-w-[440px] flex items-center justify-center py-4 sm:py-6">
+              {/* هالات الإضاءة الخلفية */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full bg-gradient-to-tr from-sky-500/20 via-amber-400/20 to-emerald-500/15 blur-3xl pointer-events-none"
+              />
+
+              {/* حلقة البِلّي الزخرفية خلف الجهاز */}
+              <div
+                aria-hidden="true"
+                className="absolute w-[90%] aspect-square rounded-full border border-amber-400/20 pointer-events-none"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute w-[104%] aspect-square rounded-full border border-dashed border-sky-400/15 animate-orbit-slow pointer-events-none"
+              />
+
+              {/* كرات البِلّي الزجاجية الطافية حول الشاشة */}
+              <div className="absolute -top-1 right-3 sm:right-6 z-30 animate-float-slow pointer-events-none">
+                <GlassMarble variant="nile" size={46} />
+              </div>
+              <div className="absolute top-1/3 -left-2 sm:-left-4 z-30 animate-float-reverse pointer-events-none">
+                <GlassMarble variant="gold" size={42} />
+              </div>
+              <div className="absolute bottom-14 -right-2 sm:right-0 z-30 animate-float-reverse pointer-events-none">
+                <GlassMarble variant="emerald" size={36} />
+              </div>
+              <div className="hidden sm:block absolute -bottom-2 left-10 z-30 animate-float-slow pointer-events-none">
+                <GlassMarble variant="ruby" size={32} />
+              </div>
+
+              {/* لقطة شاشة ثانوية خلفية تمنح عمقاً وطبقات (تظهر في الشاشات المتوسطة والكبيرة) */}
+              <div
+                aria-hidden="true"
+                className="hidden sm:block absolute left-2 md:left-0 top-12 w-[58%] rounded-[2rem] p-1.5 bg-slate-900/90 border border-slate-700/70 shadow-2xl -rotate-6 opacity-65 pointer-events-none transition-all duration-300"
+              >
+                <img
+                  src={BILLI_GAME.screenshots[secondaryShotIdx].url}
+                  alt=""
+                  className="w-full aspect-[9/19] object-cover object-top rounded-[1.6rem]"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+
+              {/* إطار الهاتف الرئيسي البارز الذي يعرض لقطة اللعب الفعلية بوضوح تام */}
+              <div className="relative z-20 w-[78%] sm:w-[68%] group">
+                <button
+                  type="button"
+                  onClick={() => setLightboxIdx(selectedShotIdx)}
+                  className="w-full block rounded-[2.4rem] p-2.5 bg-gradient-to-b from-amber-300/70 via-slate-700 to-slate-900 shadow-[0_30px_70px_-10px_rgba(0,0,0,0.9)] transition-transform duration-300 hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer"
+                  aria-label={`تكبير لقطة الشاشة: ${BILLI_GAME.screenshots[selectedShotIdx].title}`}
+                >
+                  <div className="relative rounded-[1.9rem] overflow-hidden bg-[#050912] border border-slate-800">
+                    <img
+                      src={BILLI_GAME.screenshots[selectedShotIdx].url}
+                      alt={BILLI_GAME.screenshots[selectedShotIdx].title}
+                      className="w-full max-h-[540px] object-contain bg-[#060b14] transition-transform duration-500 group-hover:scale-[1.02]"
+                      referrerPolicy="no-referrer"
+                    />
+
+                    {/* أيقونة التكبير عند التمرير */}
+                    <span className="absolute top-4 left-4 p-2.5 rounded-xl bg-black/75 text-white border border-white/15 opacity-85 group-hover:opacity-100 group-hover:bg-amber-400 group-hover:text-slate-950 transition-all shadow-lg">
+                      <Maximize2 className="w-4 h-4" />
+                    </span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            {/* شريط التبديل بين لقطات اللعبة الحقيقية */}
+            <div className="mt-4 w-full max-w-[440px] space-y-2.5">
+              <div className="grid grid-cols-3 gap-2.5">
+                {BILLI_GAME.screenshots.map((shot, idx) => {
+                  const isSelected = idx === selectedShotIdx;
+                  return (
+                    <button
+                      key={shot.url}
+                      type="button"
+                      onClick={() => setSelectedShotIdx(idx)}
+                      className={`p-2 rounded-2xl border transition-all text-right flex items-center gap-2 cursor-pointer ${
+                        isSelected
+                          ? 'bg-[#10203a] border-amber-400 shadow-lg shadow-amber-500/15'
+                          : 'bg-[#081121]/85 border-slate-800 hover:border-slate-600'
+                      }`}
+                    >
+                      <img
+                        src={shot.url}
+                        alt=""
+                        className="w-9 h-12 rounded-lg object-cover shrink-0 border border-slate-700"
+                        referrerPolicy="no-referrer"
+                      />
+                      <span
+                        className={`text-[11px] sm:text-xs font-display font-bold leading-snug line-clamp-2 ${
+                          isSelected ? 'text-amber-300' : 'text-slate-300'
+                        }`}
+                      >
+                        {idx === 0 ? 'الرئيسية' : idx === 1 ? 'الأوضاع' : 'المتجر'}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="text-center text-xs text-slate-400">
+                <span className="text-amber-300 font-semibold">
+                  {BILLI_GAME.screenshots[selectedShotIdx].title}
+                </span>
+                <span className="mx-1.5 text-slate-600" aria-hidden="true">·</span>
+                <span>اضغط على الشاشة للتكبير</span>
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </div>
+
+      {/* عارض الصور بالحجم الكامل (Lightbox) */}
+      {lightboxIdx !== null && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/92 backdrop-blur-md"
+          role="dialog"
+          aria-modal="true"
+          aria-label="عرض صورة لعبة BILLI"
+        >
+          <div className="relative w-full max-w-2xl bg-[#0c172b] border border-amber-400/30 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 bg-[#070f1d]">
+              <div className="text-xs sm:text-sm font-display font-bold text-white truncate">
+                {BILLI_GAME.screenshots[lightboxIdx].title}
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxIdx(null)}
+                className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-300 hover:text-white rounded-xl hover:bg-slate-800 transition-colors cursor-pointer"
+                aria-label="إغلاق العرض"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="relative flex-1 bg-[#04080f] flex items-center justify-center p-3 overflow-hidden">
+              <img
+                src={BILLI_GAME.screenshots[lightboxIdx].url}
+                alt={BILLI_GAME.screenshots[lightboxIdx].title}
+                className="max-h-[72vh] w-auto object-contain rounded-xl"
+                referrerPolicy="no-referrer"
+              />
+
+              <button
+                type="button"
+                onClick={handlePrev}
+                className="absolute right-3 p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-black/75 hover:bg-amber-400 text-white hover:text-slate-950 border border-white/15 transition-colors cursor-pointer"
+                aria-label="الصورة السابقة"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={handleNext}
+                className="absolute left-3 p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-black/75 hover:bg-amber-400 text-white hover:text-slate-950 border border-white/15 transition-colors cursor-pointer"
+                aria-label="الصورة التالية"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="px-5 py-3 bg-[#070f1d] border-t border-slate-800 text-xs text-slate-300 flex items-center justify-between gap-3">
+              <span>{BILLI_GAME.screenshots[lightboxIdx].caption}</span>
+              <span className="font-mono text-amber-400 shrink-0">
+                {lightboxIdx + 1} / {BILLI_GAME.screenshots.length}
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

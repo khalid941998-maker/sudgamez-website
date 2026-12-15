@@ -1,120 +1,169 @@
 import React from 'react';
-import { Play, Download, Smartphone, Sparkles, Compass } from 'lucide-react';
-import { BILLI_GAME, STUDIO_DETAILS } from '../data/content';
+import { motion } from 'motion/react';
+import { Gamepad2, Mail, ChevronDown, ArrowDownLeft } from 'lucide-react';
+import { STUDIO_DETAILS, BILLI_GAME } from '../data/content';
+import { GlassMarble, MeroiticPyramidBackdrop } from './Decorations';
 
-interface HeroProps {
-  onOpenPlayBilli: () => void;
-  onOpenApkModal: () => void;
-}
-
-export const Hero: React.FC<HeroProps> = ({ onOpenPlayBilli, onOpenApkModal }) => {
+export const Hero: React.FC = () => {
   return (
-    <section className="relative overflow-hidden pt-12 pb-20 lg:pt-18 lg:pb-28">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-amber-600/10 via-amber-500/5 to-cyan-500/5 blur-[120px] pointer-events-none" />
+    <section
+      id="hero"
+      className="relative overflow-hidden pt-10 pb-20 sm:pt-16 sm:pb-28 lg:pt-20 lg:pb-32 bg-meroitic-canvas"
+    >
+      {/* خلفية الأهرامات المروية والدوائر الرملية */}
+      <MeroiticPyramidBackdrop className="absolute inset-x-0 bottom-0 w-full h-[360px] sm:h-[440px] opacity-70 pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Column: Brand Statement & Primary Action */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-            {/* Tagline & Regional Root */}
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-amber-400">
-              <Compass className="w-4 h-4 text-amber-400" />
-              <span>{STUDIO_DETAILS.tagline}</span>
+      {/* كرات زجاجية عائمة تضيف عمقاً وأجواء ألعاب */}
+      <div className="hidden md:block absolute top-16 left-[8%] pointer-events-none animate-float-slow opacity-85">
+        <GlassMarble variant="nile" size={44} />
+      </div>
+      <div className="hidden md:block absolute bottom-24 right-[6%] pointer-events-none animate-float-reverse opacity-80">
+        <GlassMarble variant="emerald" size={36} />
+      </div>
+      <div className="hidden lg:block absolute top-28 right-[42%] pointer-events-none animate-float-slow opacity-70">
+        <GlassMarble variant="gold" size={26} />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* العمود النصي التعبيري */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 space-y-6 text-center lg:text-right order-2 lg:order-1"
+          >
+            {/* شريط الهوية التعريفي */}
+            <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-sm sm:text-base">
+              <span
+                dir="ltr"
+                className="font-display font-black tracking-widest text-amber-400"
+              >
+                {STUDIO_DETAILS.brandName}
+              </span>
               <span className="text-slate-600" aria-hidden="true">·</span>
-              <span className="text-slate-400 font-normal">Born in Sudan</span>
+              <span className="text-slate-200 font-semibold">
+                {STUDIO_DETAILS.descriptor}
+              </span>
             </div>
 
-            {/* Main Headline */}
-            <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1] text-balance">
-              Bringing Authentic <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500">Sudanese Heritage</span> to Mobile Gaming
+            {/* العنوان العربي الضخم المعبر */}
+            <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-black tracking-tight leading-[1.16] text-balance drop-shadow-[0_6px_28px_rgba(245,184,46,0.18)]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-l from-amber-200 via-amber-400 to-yellow-500">
+                {STUDIO_DETAILS.heroHeadline}
+              </span>
             </h1>
 
-            {/* Subtitle */}
-            <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-body">
-              SUDGAMEZ crafts lightweight, culturally rooted mobile games engineered for smooth performance on Android smartphones. Experience our flagship title: <strong className="text-amber-300 font-semibold">BILLI – Sudanese Marble Duel</strong>.
+            {/* خط زخرفي ثلاثي الألوان يعكس الهوية السودانية */}
+            <div className="flex items-center justify-center lg:justify-start gap-1.5" aria-hidden="true">
+              <span className="h-1.5 w-12 rounded-full bg-emerald-500" />
+              <span className="h-1.5 w-20 rounded-full bg-amber-400" />
+              <span className="h-1.5 w-8 rounded-full bg-red-600" />
+            </div>
+
+            {/* النص التعريفي */}
+            <p className="text-base sm:text-xl text-slate-200/95 max-w-2xl mx-auto lg:mx-0 leading-[1.8] font-body">
+              {STUDIO_DETAILS.heroIntro}
             </p>
 
-            {/* Prominent CTAs */}
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
-              <button
-                onClick={onOpenPlayBilli}
-                className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition-all duration-200 flex items-center justify-center gap-2.5 shadow-xl shadow-amber-500/25 active:scale-[0.98] cursor-pointer"
+            {/* أزرار واجهة الألعاب ثلاثية الأبعاد */}
+            <div className="pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <a
+                href="#our-game"
+                className="btn-game-gold w-full sm:w-auto min-h-[54px] px-8 py-3.5 rounded-2xl text-slate-950 font-display font-black text-base sm:text-lg flex items-center justify-center gap-3"
               >
-                <Play className="w-4 h-4 fill-current" />
-                <span>Play BILLI Now</span>
-              </button>
+                <Gamepad2 className="w-5 h-5" />
+                <span>اكتشف ألعابنا</span>
+              </a>
 
-              <button
-                onClick={onOpenApkModal}
-                className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700/80 hover:border-amber-400/60 font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer"
+              <a
+                href="#contact"
+                className="btn-game-navy w-full sm:w-auto min-h-[54px] px-8 py-3.5 rounded-2xl text-white border border-amber-400/25 hover:border-amber-400/60 font-display font-bold text-base sm:text-lg flex items-center justify-center gap-3"
               >
-                <Download className="w-4 h-4 text-amber-400" />
-                <span>Download APK (24.8 MB)</span>
-              </button>
+                <Mail className="w-5 h-5 text-amber-400" />
+                <span>تواصل معنا</span>
+              </a>
             </div>
+          </motion.div>
 
-            {/* Zero-Pill Spec Metadata */}
-            <div className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-xs text-slate-400 font-medium">
-              <span className="flex items-center gap-1.5 text-slate-300">
-                <Smartphone className="w-3.5 h-3.5 text-amber-400" />
-                <span>Android 6.0+</span>
-              </span>
-              <span className="text-slate-700" aria-hidden="true">·</span>
-              <span>Ultra-Low Data</span>
-              <span className="text-slate-700" aria-hidden="true">·</span>
-              <span>Offline-Ready</span>
-              <span className="text-slate-700" aria-hidden="true">·</span>
-              <span className="text-amber-400/90 flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-amber-400" />
-                <span>Pure Skill Duel</span>
-              </span>
-            </div>
-          </div>
+          {/* العمود البصري: منصة الشعار ثلاثية الأبعاد */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 order-1 lg:order-2 flex flex-col items-center"
+          >
+            <div className="relative w-full max-w-[330px] sm:max-w-[380px] aspect-square flex items-center justify-center">
+              {/* هالة إضاءة خلفية */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-4 rounded-full bg-gradient-to-tr from-emerald-500/20 via-amber-400/25 to-red-600/20 blur-2xl"
+              />
 
-          {/* Right Column: Visual Focal Anchor */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              {/* Outer Decorative Ring Frame */}
-              <div className="relative rounded-2xl overflow-hidden border border-amber-500/30 bg-[#121822] shadow-2xl group">
-                <img
-                  src={BILLI_GAME.heroBannerUrl}
-                  alt="BILLI Sudanese Marble Duel Key Art"
-                  className="w-full aspect-[16/10] object-cover transition-transform duration-500 group-hover:scale-105"
-                  referrerPolicy="no-referrer"
-                />
+              {/* حلقة مدارية دوارة خفيفة */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-2 rounded-full border border-dashed border-amber-400/30 animate-orbit-slow"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-8 rounded-full border border-sky-400/15"
+              />
 
-                {/* Scrim Overlay with Title & App Icon Badge */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-5">
-                  <div className="flex items-center gap-3.5">
-                    <img
-                      src={BILLI_GAME.iconUrl}
-                      alt="BILLI App Icon"
-                      className="w-14 h-14 rounded-2xl object-cover border-2 border-amber-400/60 shadow-lg shrink-0"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div>
-                      <div className="font-display font-extrabold text-white text-lg sm:text-xl tracking-tight leading-tight">
-                        BILLI
-                      </div>
-                      <div className="text-xs font-medium text-amber-300">
-                        Sudanese Marble Duel
-                      </div>
-                      <div className="text-[11px] text-slate-400">
-                        Flagship Mobile Game · SUDGAMEZ
-                      </div>
-                    </div>
-                  </div>
+              {/* كرتان زجاجيتان على الحواف */}
+              <div className="absolute -top-2 right-6 animate-float-slow z-20">
+                <GlassMarble variant="gold" size={38} />
+              </div>
+              <div className="absolute bottom-6 -left-2 animate-float-reverse z-20">
+                <GlassMarble variant="ruby" size={34} />
+              </div>
+
+              {/* شعار SUDGAMEZ الرسمي بإطار معدني عميق */}
+              <div className="relative z-10 w-[78%] aspect-square rounded-[2rem] p-2 bg-gradient-to-b from-amber-300/60 via-amber-500/30 to-slate-900 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.85)]">
+                <div className="w-full h-full rounded-[1.6rem] overflow-hidden bg-[#060d19] border border-amber-400/25 p-2.5 flex items-center justify-center">
+                  <img
+                    src={STUDIO_DETAILS.logoUrl}
+                    alt="أيقونة وهوية استوديو SUDGAMEZ الرسمية"
+                    className="w-full h-full object-contain rounded-2xl"
+                    referrerPolicy="no-referrer"
+                  />
                 </div>
               </div>
-
-              {/* Floating Quick Action Badge */}
-              <div className="absolute -bottom-4 right-4 bg-[#0e141f] border border-amber-500/40 rounded-xl px-4 py-2 text-xs font-semibold text-white shadow-xl flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                <span>v1.0.4 Ready for Android</span>
-              </div>
             </div>
-          </div>
+
+            {/* رابط تشويقي فوري إلى لعبة BILLI */}
+            <a
+              href="#our-game"
+              className="mt-2 group inline-flex items-center gap-3.5 px-4 py-2.5 rounded-2xl bg-[#0c172b]/90 hover:bg-[#122240] border border-amber-400/25 hover:border-amber-400/60 shadow-xl transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <img
+                src={BILLI_GAME.iconUrl}
+                alt="أيقونة لعبة BILLI"
+                className="w-11 h-11 rounded-xl object-contain bg-white p-0.5 shrink-0 shadow-md"
+                referrerPolicy="no-referrer"
+              />
+              <div className="text-right">
+                <div className="text-[11px] font-bold text-amber-400">
+                  إصدار الاستوديو الأول
+                </div>
+                <div className="font-display font-extrabold text-sm text-white group-hover:text-amber-300 transition-colors">
+                  {BILLI_GAME.title}
+                </div>
+              </div>
+              <ArrowDownLeft className="w-4 h-4 text-slate-400 group-hover:text-amber-400 transition-colors shrink-0" />
+            </a>
+          </motion.div>
+        </div>
+
+        {/* مؤشر تمرير لطيف للأسفل */}
+        <div className="hidden sm:flex justify-center mt-12">
+          <a
+            href="#our-game"
+            aria-label="الانتقال إلى قسم الألعاب"
+            className="p-2 text-slate-400 hover:text-amber-400 transition-colors animate-bounce"
+          >
+            <ChevronDown className="w-6 h-6" />
+          </a>
         </div>
       </div>
     </section>
