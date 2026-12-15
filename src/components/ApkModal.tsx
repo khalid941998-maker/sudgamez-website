@@ -1,6 +1,6 @@
 import React from 'react';
 import { X, Smartphone, Clock, Mail, Download } from 'lucide-react';
-import { BILLI_GAME, STUDIO_DETAILS } from '../data/content';
+import { BILLI_GAME, STUDIO_DETAILS, getSafeHttpsUrl } from '../data/content';
 
 interface ApkModalProps {
   isOpen: boolean;
@@ -9,6 +9,7 @@ interface ApkModalProps {
 
 export const ApkModal: React.FC<ApkModalProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
+  const safeApkUrl = getSafeHttpsUrl(BILLI_GAME.apkDownloadUrl);
 
   return (
     <div
@@ -62,10 +63,11 @@ export const ApkModal: React.FC<ApkModalProps> = ({ isOpen, onClose }) => {
               </div>
             </div>
 
-            {BILLI_GAME.apkDownloadUrl ? (
+            {safeApkUrl ? (
               <a
-                href={BILLI_GAME.apkDownloadUrl}
+                href={safeApkUrl}
                 download
+                rel="noopener noreferrer"
                 className="btn-game-gold w-full min-h-[48px] py-2.5 px-4 rounded-xl text-slate-950 font-display font-extrabold text-sm flex items-center justify-center gap-2"
               >
                 <Download className="w-4 h-4" />

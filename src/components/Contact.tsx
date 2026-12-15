@@ -1,17 +1,28 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Mail, Copy, Check, Send, MessageCircle, Share2, Clock } from 'lucide-react';
-import { STUDIO_DETAILS } from '../data/content';
+import { STUDIO_DETAILS, getSafeHttpsUrl } from '../data/content';
 import { SudaneseGeometricDivider } from './Decorations';
 
 export const Contact: React.FC = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copyError, setCopyError] = useState(false);
   const [activeSocialNotice, setActiveSocialNotice] = useState<string | null>(null);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(STUDIO_DETAILS.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2500);
+  const handleCopyEmail = async () => {
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard API unavailable');
+      }
+      await navigator.clipboard.writeText(STUDIO_DETAILS.email);
+      setCopyError(false);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2500);
+    } catch {
+      setCopiedEmail(false);
+      setCopyError(true);
+      setTimeout(() => setCopyError(false), 3000);
+    }
   };
 
   return (
@@ -93,6 +104,12 @@ export const Contact: React.FC = () => {
                     )}
                   </button>
                 </div>
+
+                {copyError && (
+                  <p role="status" className="text-xs text-amber-300 text-center">
+                    تعذر النسخ التلقائي — يمكنك نسخ البريد يدوياً أو الضغط على «إرسال رسالة».
+                  </p>
+                )}
               </div>
             </div>
 
@@ -118,7 +135,7 @@ export const Contact: React.FC = () => {
 
               <div className="divide-y divide-slate-800/90 border-t border-b border-slate-800/90">
                 {STUDIO_DETAILS.socialChannels.map((channel) => {
-                  const hasUrl = Boolean(channel.url);
+                  const safeUrl = getSafeHttpsUrl(channel.url);
                   const Icon =
                     channel.id === 'whatsapp'
                       ? MessageCircle
@@ -126,11 +143,11 @@ export const Contact: React.FC = () => {
                       ? Send
                       : Share2;
 
-                  if (hasUrl) {
+                  if (safeUrl) {
                     return (
                       <a
                         key={channel.id}
-                        href={channel.url}
+                        href={safeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="py-4 flex items-center justify-between gap-4 group hover:bg-white/[0.02] px-2 rounded-xl transition-colors"

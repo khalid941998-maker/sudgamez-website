@@ -10,9 +10,8 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Copies non-hidden files from src/assets into dist/ if present,
+      // while preventing empty directories or dotfiles from being published.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -24,7 +23,17 @@ export default defineConfig(() => {
           const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+            const hasFiles = fs.readdirSync(srcAssets, {recursive: true}).some((entry) => {
+              const entryPath = path.join(srcAssets, String(entry));
+              return !path.basename(entryPath).startsWith('.') && fs.statSync(entryPath).isFile();
+            });
+            if (hasFiles) {
+              fs.cpSync(srcAssets, distAssets, {
+                recursive: true,
+                force: true,
+                filter: (src) => !path.basename(src).startsWith('.'),
+              });
+            }
           }
         },
       },

@@ -4,6 +4,32 @@ export function getAssetPath(relativePath: string): string {
   return `${normalizedBase}${relativePath.replace(/^\/+/, '')}`;
 }
 
+const BLOCKED_OR_INSECURE_SCHEME = /^(javascript|data|vbscript|file|blob|http):/i;
+
+export function getSafeHttpsUrl(rawUrl: string): string {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) {
+    return '';
+  }
+
+  // Strip control characters and whitespace before scheme inspection to block obfuscation
+  // eslint-disable-next-line no-control-regex
+  const compact = trimmed.replace(/[\u0000-\u001F\u007F\s]+/g, '');
+  if (BLOCKED_OR_INSECURE_SCHEME.test(compact)) {
+    return '';
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:' || !parsed.hostname) {
+      return '';
+    }
+    return parsed.toString();
+  } catch {
+    return '';
+  }
+}
+
 export interface GameScreenshot {
   url: string;
   title: string;

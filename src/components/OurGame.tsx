@@ -10,7 +10,7 @@ import {
   ChevronLeft,
   Gamepad2,
 } from 'lucide-react';
-import { BILLI_GAME } from '../data/content';
+import { BILLI_GAME, getSafeHttpsUrl } from '../data/content';
 import { GlassMarble, SudaneseGeometricDivider } from './Decorations';
 
 interface OurGameProps {
@@ -21,6 +21,7 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
   const [selectedShotIdx, setSelectedShotIdx] = useState(0);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [activeModeIdx, setActiveModeIdx] = useState(0);
+  const safeApkUrl = getSafeHttpsUrl(BILLI_GAME.apkDownloadUrl);
 
   const secondaryShotIdx = (selectedShotIdx + 1) % BILLI_GAME.screenshots.length;
 
@@ -130,10 +131,11 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
             {/* زر التحميل الرئيسي البارز */}
             <div className="pt-2 space-y-4">
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                {BILLI_GAME.apkDownloadUrl ? (
+                {safeApkUrl ? (
                   <a
-                    href={BILLI_GAME.apkDownloadUrl}
+                    href={safeApkUrl}
                     download
+                    rel="noopener noreferrer"
                     className="btn-game-gold min-h-[56px] px-9 py-4 rounded-2xl text-slate-950 font-display font-black text-base sm:text-lg flex items-center justify-center gap-3"
                   >
                     <Download className="w-5 h-5" />
