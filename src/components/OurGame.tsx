@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import {
   Download,
-  Star,
   Smartphone,
   Maximize2,
   X,
@@ -170,21 +169,6 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
               <div className="flex items-center justify-center sm:justify-start gap-2 text-xs sm:text-sm text-slate-300">
                 <Smartphone className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>متوافقة مع هواتف {BILLI_GAME.platform}</span>
-              </div>
-
-              {/* مساحة مستقبلية لتقييم اللعبة وعدد التنزيلات بدون أرقام غير حقيقية */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm text-slate-400 border-t border-slate-800/80">
-                <div className="flex items-center gap-2">
-                  <Star className="w-4 h-4 text-amber-400" />
-                  <span>التقييم:</span>
-                  <span className="text-slate-200 font-medium">قريباً بعد الإطلاق الرسمي</span>
-                </div>
-                <span className="hidden sm:inline text-slate-700" aria-hidden="true">·</span>
-                <div className="flex items-center gap-2">
-                  <Download className="w-4 h-4 text-emerald-400" />
-                  <span>عدد التنزيلات:</span>
-                  <span className="text-slate-200 font-medium">قريباً (رابط APK قيد التجهيز)</span>
-                </div>
               </div>
             </div>
           </motion.div>
