@@ -70,10 +70,17 @@ export const STUDIO_DETAILS = {
   socialChannels: [
     {
       id: 'facebook',
-      name: 'Facebook',
-      url: '', // أضف رابط صفحة فيسبوك الرسمية هنا لاحقاً
-      placeholderLabel: 'مساحة جاهزة لإضافة رابط صفحة Facebook الرسمية',
-      description: 'أخبار التحديثات، كواليس التطوير، وإعلانات الإطلاق.',
+      name: 'SUDGAMEZ – Facebook',
+      url: 'https://www.facebook.com/share/19mXGh8wQa/',
+      placeholderLabel: 'الصفحة الرسمية لاستوديو SUDGAMEZ على فيسبوك',
+      description: 'أخبار الاستوديو، كواليس التطوير، وإعلانات المشاريع القادمة.',
+    },
+    {
+      id: 'facebook',
+      name: 'BILLI – Facebook',
+      url: 'https://www.facebook.com/share/19HHzrf2pn/',
+      placeholderLabel: 'الصفحة الرسمية للعبة BILLI على فيسبوك',
+      description: 'أخبار لعبة BILLI – تحدي البِلّي السوداني، التحديثات، ومجتمع اللاعبين.',
     },
     {
       id: 'whatsapp',
@@ -97,8 +104,9 @@ export const BILLI_GAME = {
   shortTitle: 'BILLI',
   arabicTitle: 'بِلّي',
   iconUrl: getAssetPath('assets/aistudio/file_00000000ca9c8210a2f45e9c0ff3bfcb_21c9bbb2.png'),
-  // أضف رابط ملف APK الحقيقي هنا فور جاهزيته للإطلاق
-  apkDownloadUrl: '',
+  // رابط تحميل ملف APK الرسمي للعبة BILLI
+  apkDownloadUrl: 'https://pmrvhyjqrqtptwanzfix.supabase.co/storage/v1/object/public/billi-releases/billi-1.0.apk',
+  facebookUrl: 'https://www.facebook.com/share/19HHzrf2pn/',
   platform: 'Android',
   descriptionParagraphs: [
     'رجّعنا ليكم متعة البِلّي، لكن المرة دي على موبايلك!',

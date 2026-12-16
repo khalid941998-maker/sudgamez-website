@@ -9,6 +9,7 @@ import {
   ChevronRight,
   ChevronLeft,
   Gamepad2,
+  Share2,
 } from 'lucide-react';
 import { BILLI_GAME, getSafeHttpsUrl } from '../data/content';
 import { GlassMarble, SudaneseGeometricDivider } from './Decorations';
@@ -22,6 +23,7 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [activeModeIdx, setActiveModeIdx] = useState(0);
   const safeApkUrl = getSafeHttpsUrl(BILLI_GAME.apkDownloadUrl);
+  const safeFacebookUrl = getSafeHttpsUrl(BILLI_GAME.facebookUrl);
 
   const secondaryShotIdx = (selectedShotIdx + 1) % BILLI_GAME.screenshots.length;
 
@@ -152,10 +154,22 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
                   </button>
                 )}
 
-                <div className="flex items-center justify-center sm:justify-start gap-2 text-xs sm:text-sm text-slate-300">
-                  <Smartphone className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>متوافقة مع هواتف {BILLI_GAME.platform}</span>
-                </div>
+                {safeFacebookUrl && (
+                  <a
+                    href={safeFacebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-game-navy min-h-[56px] px-6 py-4 rounded-2xl text-white border border-sky-400/35 hover:border-sky-400/70 font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2.5"
+                  >
+                    <Share2 className="w-4 h-4 text-sky-400" />
+                    <span>صفحة BILLI على فيسبوك</span>
+                  </a>
+                )}
+              </div>
+
+              <div className="flex items-center justify-center sm:justify-start gap-2 text-xs sm:text-sm text-slate-300">
+                <Smartphone className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>متوافقة مع هواتف {BILLI_GAME.platform}</span>
               </div>
 
               {/* مساحة مستقبلية لتقييم اللعبة وعدد التنزيلات بدون أرقام غير حقيقية */}

@@ -146,7 +146,7 @@ export const Contact: React.FC = () => {
                   if (safeUrl) {
                     return (
                       <a
-                        key={channel.id}
+                        key={`${channel.id}-${channel.name}`}
                         href={safeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
