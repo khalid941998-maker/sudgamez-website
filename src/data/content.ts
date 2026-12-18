@@ -47,7 +47,8 @@ export function getSafeHttpsUrl(rawUrl: string): string {
 export const BILLI_APK_DOWNLOAD_URL =
   'https://pmrvhyjqrqtptwanzfix.supabase.co/storage/v1/object/public/billi-releases/billi-1.0.apk';
 
-export const FARRAR_APK_DOWNLOAD_URL = '';
+export const FARRAR_APK_DOWNLOAD_URL =
+  'https://raw.githubusercontent.com/khalid941998-maker/sudgamez-website/main/public/farrar-1.0.1.apk';
 
 export interface GameScreenshot {
   url: string;
@@ -451,10 +452,10 @@ export const FARRAR_GAME = {
   developer: 'SUDGAMEZ',
   platform: 'Android',
   packageName: 'com.sudgamez.farrar',
-  version: '1.0.0',
+  version: '1.0.1',
   iconUrl: getAssetPath('assets/aistudio/IMG-20261217-WA1413_4ad36f06.jpg'),
   apkDownloadUrl: FARRAR_APK_DOWNLOAD_URL,
-  apkFileName: 'farrar-1.0.0.apk',
+  apkFileName: 'farrar-1.0.1.apk',
   // Exact confirmed descriptions provided by the user
   description: {
     en: 'Run, dodge, survive, and escape! FARRAR: The Great Escape is an exciting mobile arcade experience where every move matters. Test your reflexes, overcome obstacles, and see how far you can go.',
