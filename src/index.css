@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Tajawal', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color-scheme: dark;
 }
 
@@ -11,17 +11,26 @@ html {
   color: #f8fafc;
 }
 
+html[lang="en"] {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
 body {
   background-color: #050a14;
   overflow-x: hidden;
 }
 
 .font-display {
-  font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Cairo', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .font-body {
-  font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Tajawal', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[lang="en"] .font-display,
+html[lang="en"] .font-body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /* خلفية شبكية مستوحاة من الهندسة المروية السودانية */
@@ -36,12 +45,20 @@ body {
   background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
 }
 
-/* أجواء دافئة خاصة بمنصة عرض لعبة BILLI */
+/* أجواء خاصة بمنصة عرض لعبة BILLI */
 .bg-billi-arena {
   background:
     radial-gradient(circle at 28% 45%, rgba(14, 165, 233, 0.16), transparent 52%),
     radial-gradient(circle at 75% 30%, rgba(245, 158, 11, 0.14), transparent 55%),
     linear-gradient(180deg, #070e1c 0%, #0a1426 50%, #070e1c 100%);
+}
+
+/* أجواء سريعة وحماسية خاصة بعالم لعبة FARRAR */
+.bg-farrar-arena {
+  background:
+    radial-gradient(circle at 74% 38%, rgba(234, 88, 12, 0.18), transparent 52%),
+    radial-gradient(circle at 22% 62%, rgba(220, 38, 38, 0.14), transparent 54%),
+    linear-gradient(180deg, #060b15 0%, #120d14 52%, #070c17 100%);
 }
 
 /* أزرار ألعاب ثلاثية الأبعاد بلمعة علوية وظل ناعم */
@@ -69,6 +86,32 @@ body {
     inset 0 2px 0 rgba(255, 255, 255, 0.3),
     0 2px 0 #8a5605,
     0 4px 10px -2px rgba(245, 184, 46, 0.25);
+}
+
+.btn-game-orange {
+  background: linear-gradient(180deg, #fb923c 0%, #ea580c 55%, #c2410c 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.4),
+    0 6px 0 #7c2d12,
+    0 12px 24px -6px rgba(234, 88, 12, 0.38);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.btn-game-orange:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    0 7px 0 #7c2d12,
+    0 16px 30px -6px rgba(234, 88, 12, 0.48);
+}
+
+.btn-game-orange:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.28),
+    0 2px 0 #7c2d12,
+    0 4px 10px -2px rgba(234, 88, 12, 0.26);
 }
 
 .btn-game-navy {

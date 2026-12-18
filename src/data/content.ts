@@ -1,3 +1,11 @@
+export type Language = 'ar' | 'en';
+export type GameId = 'billi' | 'farrar';
+
+export interface LocalizedText {
+  ar: string;
+  en: string;
+}
+
 export function getAssetPath(relativePath: string): string {
   const base = import.meta.env.BASE_URL || '/';
   const normalizedBase = base.endsWith('/') ? base : `${base}/`;
@@ -30,123 +38,492 @@ export function getSafeHttpsUrl(rawUrl: string): string {
   }
 }
 
+/**
+ * APK Release Configuration
+ * - BILLI_APK_DOWNLOAD_URL: Verified production Android APK link.
+ * - FARRAR_APK_DOWNLOAD_URL: Set your verified HTTPS direct APK download URL here
+ *   when the FARRAR v1.0.0 release package is hosted (e.g. Supabase/GitHub Release).
+ */
+export const BILLI_APK_DOWNLOAD_URL =
+  'https://pmrvhyjqrqtptwanzfix.supabase.co/storage/v1/object/public/billi-releases/billi-1.0.apk';
+
+export const FARRAR_APK_DOWNLOAD_URL = '';
+
 export interface GameScreenshot {
   url: string;
-  title: string;
-  caption: string;
+  title: LocalizedText;
+  caption: LocalizedText;
+  shortLabel: LocalizedText;
+  alt: LocalizedText;
 }
 
 export interface SocialChannel {
   id: 'facebook' | 'whatsapp' | 'telegram';
   name: string;
-  url: string; // يتم وضع الرابط الحقيقي هنا عند التفعيل
-  placeholderLabel: string;
-  description: string;
+  url: string;
+  placeholderLabel: LocalizedText;
+  description: LocalizedText;
 }
 
 export const STUDIO_DETAILS = {
   brandName: 'SUDGAMEZ',
-  descriptor: 'استوديو سوداني مستقل لتطوير الألعاب.',
-  heroHeadline: 'اللعب بطريقتنا السودانية!',
-  heroIntro:
-    'من السودان، بنصنع تجارب ألعاب جديدة تجمع المتعة والإبداع وروح المنافسة. هدفنا نقدم ألعاب مميزة للاعبين في السودان وخارج السودان.',
+  websiteUrl: 'https://khalid941998-maker.github.io/sudgamez-website/',
   logoUrl: getAssetPath('assets/aistudio/IMG-20261215-WA0652_83b3d0bb.jpg'),
   email: 'sudgamez@gmail.com',
-  aboutTitle: 'من السودان.. للعالم',
+  seo: {
+    ar: {
+      title: 'SUDGAMEZ | استوديو سوداني مستقل لتطوير الألعاب',
+      description:
+        'الموقع الرسمي لاستوديو SUDGAMEZ، استوديو سوداني مستقل لتطوير ألعاب الأندرويد. اكتشف لعبتي BILLI – تحدي البِلّي السوداني وFARRAR: The Great Escape (فِرّار).',
+    },
+    en: {
+      title: 'SUDGAMEZ | Independent Game Development',
+      description:
+        'Official website of SUDGAMEZ, an independent game development studio from Sudan. Discover and download BILLI and FARRAR: The Great Escape for Android.',
+    },
+  },
+  descriptor: {
+    ar: 'استوديو سوداني مستقل لتطوير الألعاب.',
+    en: 'Independent Game Development from Sudan.',
+  },
+  tagline: {
+    ar: 'تطوير ألعاب مستقل',
+    en: 'Independent Game Development',
+  },
+  heroHeadline: {
+    ar: 'اللعب بطريقتنا السودانية!',
+    en: 'Gaming, the Sudanese Way!',
+  },
+  heroIntro: {
+    ar: 'من السودان، بنصنع تجارب ألعاب جديدة تجمع المتعة والإبداع وروح المنافسة. هدفنا نقدم ألعاب مميزة للاعبين في السودان وخارج السودان.',
+    en: 'From Sudan, we craft original mobile games blending fun, creativity, and competitive spirit—built for players across Sudan and around the world.',
+  },
+  introSection: {
+    kicker: {
+      ar: 'تطوير ألعاب مستقل',
+      en: 'Independent Game Development',
+    },
+    title: {
+      ar: 'ألعاب سودانية بهوية أصيلة وجودة موبايل حديثة',
+      en: 'Independent Games Crafted with Sudanese Identity',
+    },
+    description: {
+      ar: 'في SUDGAMEZ نطوّر ألعاب أندرويد خفيفة وسريعة مستوحاة من ألعابنا الشعبية وروح الشارع السوداني، لتمنحك متعة حقيقية في أي وقت.',
+      en: 'At SUDGAMEZ, we build lightweight, responsive Android games inspired by Sudanese culture and everyday life—designed for instant fun anywhere.',
+    },
+  },
+  gamesHub: {
+    kicker: {
+      ar: 'ألعابنا',
+      en: 'Our Games',
+    },
+    title: {
+      ar: 'إصدارات SUDGAMEZ الرسمية على أندرويد',
+      en: 'Official SUDGAMEZ Android Releases',
+    },
+    subtitle: {
+      ar: 'عنوانان مستقلان بشخصية سودانية واضحة — استكشف التفاصيل أو حمّل ملف Android APK مباشرة.',
+      en: 'Two distinct independent Android titles crafted by SUDGAMEZ—explore full details, galleries, and direct APK downloads.',
+    },
+  },
+  aboutKicker: {
+    ar: 'عن الاستوديو',
+    en: 'About SUDGAMEZ',
+  },
+  aboutTitle: {
+    ar: 'من السودان.. للعالم',
+    en: 'From Sudan to the World',
+  },
   aboutParagraphs: [
-    'SUDGAMEZ استوديو مستقل لتطوير الألعاب، انطلق من شغفنا بالألعاب ورغبتنا في تقديم تجارب ترفيهية مميزة مستوحاة من ثقافتنا وأفكارنا.',
-    'نؤمن إن الإبداع ما عنده حدود، وإن الألعاب السودانية ممكن تصل للاعبين في كل مكان.',
+    {
+      ar: 'SUDGAMEZ استوديو مستقل لتطوير الألعاب، انطلق من شغفنا بالألعاب ورغبتنا في تقديم تجارب ترفيهية مميزة مستوحاة من ثقافتنا وأفكارنا.',
+      en: 'SUDGAMEZ is an independent game development studio born from our passion for games and our drive to deliver distinctive entertainment inspired by our culture and ideas.',
+    },
+    {
+      ar: 'نؤمن إن الإبداع ما عنده حدود، وإن الألعاب السودانية ممكن تصل للاعبين في كل مكان.',
+      en: 'We believe creativity knows no borders, and that Sudanese games can reach and delight players everywhere.',
+    },
   ],
-  comingSoonTitle: 'الجاي أحلى!',
-  comingSoonText:
-    'لسه البداية، وفي أفكار ومشاريع جديدة في الطريق. تابعونا عشان تكونوا أول من يعرف عن ألعابنا القادمة.',
-  sponsorsTitle: 'خلّينا نكبر مع بعض',
+  aboutPrinciples: [
+    {
+      num: { ar: '٠١', en: '01' },
+      title: {
+        ar: 'روح وهوية سودانية أصيلة',
+        en: 'Authentic Sudanese Spirit & Identity',
+      },
+      description: {
+        ar: 'نستلهم أفكارنا من الألعاب الشعبية والثقافة السودانية لنقدم تجارب قريبة من قلب اللاعب.',
+        en: 'We draw inspiration from Sudanese street games and everyday culture to build experiences close to players’ hearts.',
+      },
+      accent: 'text-emerald-400',
+    },
+    {
+      num: { ar: '٠٢', en: '02' },
+      title: {
+        ar: 'خفة وسرعة على هواتف Android',
+        en: 'Lightweight & Smooth on Android',
+      },
+      description: {
+        ar: 'نطوّر ألعابنا بعناية لتعمل بأعلى سلاسة على مختلف هواتف Android وبأقل استهلاك للبيانات.',
+        en: 'We optimize every title to run smoothly across Android phones with minimal storage and mobile data usage.',
+      },
+      accent: 'text-amber-400',
+    },
+    {
+      num: { ar: '٠٣', en: '03' },
+      title: {
+        ar: 'إبداع يتجاوز الحدود',
+        en: 'Creativity Beyond Borders',
+      },
+      description: {
+        ar: 'نركّز على متعة اللعب الحقيقية، الفيزياء المتقنة، والتفاصيل التي ترفع مستوى اللعبة السودانية.',
+        en: 'We focus on responsive gameplay, polished mechanics, and craft that elevates independent game development from Sudan.',
+      },
+      accent: 'text-sky-400',
+    },
+  ],
+  comingSoonKicker: {
+    ar: 'الألعاب القادمة',
+    en: 'Coming Soon',
+  },
+  comingSoonTitle: {
+    ar: 'الجاي أحلى!',
+    en: 'More Games on the Horizon',
+  },
+  comingSoonText: {
+    ar: 'لسه البداية، وفي أفكار ومشاريع جديدة في الطريق. تابعونا عشان تكونوا أول من يعرف عن ألعابنا القادمة.',
+    en: 'We are just getting started—new ideas and independent projects are in the works. Follow us to be the first to know about upcoming releases.',
+  },
+  sponsorsKicker: {
+    ar: 'الرعاية والإعلانات',
+    en: 'Sponsors & Partners',
+  },
+  sponsorsTitle: {
+    ar: 'خلّينا نكبر مع بعض',
+    en: 'Let’s Grow Together',
+  },
   sponsorsParagraphs: [
-    'عندك شركة أو علامة تجارية وعايز تصل لجمهور اللاعبين؟',
-    'في SUDGAMEZ بنفتح الباب للتعاون مع الشركات والمؤسسات السودانية من خلال فرص الرعاية والإعلانات داخل ألعابنا وعلى منصاتنا الرقمية.',
-    'خلّوا علامتكم التجارية تكون جزءاً من تجارب اللعب.',
+    {
+      ar: 'عندك شركة أو علامة تجارية وعايز تصل لجمهور اللاعبين؟',
+      en: 'Have a brand or company looking to connect with an engaged mobile gaming audience?',
+    },
+    {
+      ar: 'في SUDGAMEZ بنفتح الباب للتعاون مع الشركات والمؤسسات السودانية من خلال فرص الرعاية والإعلانات داخل ألعابنا وعلى منصاتنا الرقمية.',
+      en: 'At SUDGAMEZ, we welcome partnerships with brands and businesses through in-game sponsorships and visibility across our games and digital platforms.',
+    },
+    {
+      ar: 'خلّوا علامتكم التجارية تكون جزءاً من تجارب اللعب.',
+      en: 'Make your brand part of memorable Sudanese gaming experiences.',
+    },
   ],
-  copyright: '© 2026 SUDGAMEZ – جميع الحقوق محفوظة.',
+  sponsorsOpportunities: [
+    {
+      id: 'in-game',
+      title: {
+        ar: 'حضور علامتكم داخل الألعاب',
+        en: 'In-Game Brand Integration',
+      },
+      description: {
+        ar: 'دمج بصري أنيق لهوية شركتكم داخل ساحات اللعب وتجارب التحدي بما يخدم تجربة اللاعب.',
+        en: 'Tasteful visual placement for your brand inside arenas and gameplay worlds without disrupting play.',
+      },
+    },
+    {
+      id: 'tournaments',
+      title: {
+        ar: 'رعاية المسابقات والبطولات',
+        en: 'Tournaments & Community Challenges',
+      },
+      description: {
+        ar: 'رعاية التحديات والمواسم التنافسية وتقديم جوائز باسم علامتكم التجارية لجمهور اللاعبين.',
+        en: 'Sponsor competitive seasons and community challenges with branded prizes for players.',
+      },
+    },
+    {
+      id: 'digital',
+      title: {
+        ar: 'الظهور على الموقع والمنصات الرقمية',
+        en: 'Website & Digital Showcase',
+      },
+      description: {
+        ar: 'إبراز الشركاء والرعاة الرسميين على موقع SUDGAMEZ ومنصاتنا الاجتماعية عند النشر.',
+        en: 'Dedicated partner recognition on the official SUDGAMEZ website and social channels.',
+      },
+    },
+  ],
+  copyright: {
+    ar: '© 2026 SUDGAMEZ – جميع الحقوق محفوظة.',
+    en: '© 2026 SUDGAMEZ – All Rights Reserved.',
+  },
   socialChannels: [
     {
       id: 'facebook',
       name: 'SUDGAMEZ – Facebook',
       url: 'https://www.facebook.com/share/19mXGh8wQa/',
-      placeholderLabel: 'الصفحة الرسمية لاستوديو SUDGAMEZ على فيسبوك',
-      description: 'أخبار الاستوديو، كواليس التطوير، وإعلانات المشاريع القادمة.',
+      placeholderLabel: {
+        ar: 'الصفحة الرسمية لاستوديو SUDGAMEZ على فيسبوك',
+        en: 'Official SUDGAMEZ studio Facebook page',
+      },
+      description: {
+        ar: 'أخبار الاستوديو، كواليس التطوير، وإعلانات المشاريع القادمة.',
+        en: 'Studio updates, development behind-the-scenes, and upcoming release announcements.',
+      },
     },
     {
       id: 'facebook',
       name: 'BILLI – Facebook',
       url: 'https://www.facebook.com/share/19HHzrf2pn/',
-      placeholderLabel: 'الصفحة الرسمية للعبة BILLI على فيسبوك',
-      description: 'أخبار لعبة BILLI – تحدي البِلّي السوداني، التحديثات، ومجتمع اللاعبين.',
+      placeholderLabel: {
+        ar: 'الصفحة الرسمية للعبة BILLI على فيسبوك',
+        en: 'Official BILLI game Facebook page',
+      },
+      description: {
+        ar: 'أخبار لعبة BILLI – تحدي البِلّي السوداني، التحديثات، ومجتمع اللاعبين.',
+        en: 'BILLI – Sudanese Marble Duel news, updates, and player community.',
+      },
     },
     {
       id: 'whatsapp',
       name: 'WhatsApp',
-      url: '', // أضف رابط قناة أو مجتمع واتساب الرسمي هنا لاحقاً
-      placeholderLabel: 'مساحة جاهزة لإضافة رابط قناة WhatsApp الرسمية',
-      description: 'تواصل مباشر مع مجتمع اللاعبين وتنبيهات النسخ الجديدة.',
+      url: '', // Add official WhatsApp channel or community link here when ready
+      placeholderLabel: {
+        ar: 'مساحة جاهزة لإضافة رابط قناة WhatsApp الرسمية',
+        en: 'Placeholder ready for official WhatsApp community link',
+      },
+      description: {
+        ar: 'تواصل مباشر مع مجتمع اللاعبين وتنبيهات النسخ الجديدة.',
+        en: 'Direct player community updates and new APK release alerts.',
+      },
     },
     {
       id: 'telegram',
       name: 'Telegram',
-      url: '', // أضف رابط قناة تيليجرام الرسمية هنا لاحقاً
-      placeholderLabel: 'مساحة جاهزة لإضافة رابط قناة Telegram الرسمية',
-      description: 'ملفات التحديثات السريعة والتنبيهات الفورية للاعبين.',
+      url: '', // Add official Telegram channel link here when ready
+      placeholderLabel: {
+        ar: 'مساحة جاهزة لإضافة رابط قناة Telegram الرسمية',
+        en: 'Placeholder ready for official Telegram channel link',
+      },
+      description: {
+        ar: 'ملفات التحديثات السريعة والتنبيهات الفورية للاعبين.',
+        en: 'Fast release announcements and instant player updates.',
+      },
     },
   ] as SocialChannel[],
 };
 
 export const BILLI_GAME = {
-  title: 'BILLI – تحدي البِلّي السوداني',
+  id: 'billi' as GameId,
+  title: {
+    ar: 'BILLI – تحدي البِلّي السوداني',
+    en: 'BILLI – Sudanese Marble Duel',
+  },
   shortTitle: 'BILLI',
   arabicTitle: 'بِلّي',
+  subtitle: {
+    ar: 'لعبة تحدي البِلّي السودانية',
+    en: 'Sudanese Marble Duel',
+  },
+  shortSummary: {
+    ar: 'لعبة مستوحاة من لعبة البِلّي السودانية الشعبية بأسلوب منافسة ممتع، أربعة أوضاع لعب، ودعم اللعب بدون إنترنت.',
+    en: 'Inspired by the classic Sudanese marble game—aim, adjust power, and compete across four modes including offline play.',
+  },
   iconUrl: getAssetPath('assets/aistudio/file_00000000ca9c8210a2f45e9c0ff3bfcb_21c9bbb2.png'),
-  // رابط تحميل ملف APK الرسمي للعبة BILLI
-  apkDownloadUrl: 'https://pmrvhyjqrqtptwanzfix.supabase.co/storage/v1/object/public/billi-releases/billi-1.0.apk',
+  apkDownloadUrl: BILLI_APK_DOWNLOAD_URL,
+  apkFileName: 'billi-1.0.apk',
   facebookUrl: 'https://www.facebook.com/share/19HHzrf2pn/',
   platform: 'Android',
+  packageName: 'com.billi.sudan',
+  version: '1.0',
+  developer: 'SUDGAMEZ',
   descriptionParagraphs: [
-    'رجّعنا ليكم متعة البِلّي، لكن المرة دي على موبايلك!',
-    'بِلّي هي لعبة مستوحاة من لعبة البِلّي السودانية الشعبية، البنعرفها من أيام الطفولة واللمة مع الأصحاب.',
-    'صوّب كرتك، اختار قوة واتجاه الضربة، ونافس خصمك في تحدي مليان مهارة وتركيز.',
-    'العب واستمتع، وتحدى أصحابك، وعِش أجواء البِلّي السوداني بطريقة جديدة.',
+    {
+      ar: 'رجّعنا ليكم متعة البِلّي، لكن المرة دي على موبايلك!',
+      en: 'We brought back the classic joy of Sudanese marbles—right on your Android phone!',
+    },
+    {
+      ar: 'بِلّي هي لعبة مستوحاة من لعبة البِلّي السودانية الشعبية، البنعرفها من أيام الطفولة واللمة مع الأصحاب.',
+      en: 'BILLI is inspired by the beloved Sudanese marble game we grew up playing with friends in the neighborhood.',
+    },
+    {
+      ar: 'صوّب كرتك، اختار قوة واتجاه الضربة، ونافس خصمك في تحدي مليان مهارة وتركيز.',
+      en: 'Line up your shot, dial in your power and angle, and outplay your opponent in a duel of skill and precision.',
+    },
+    {
+      ar: 'العب واستمتع، وتحدى أصحابك، وعِش أجواء البِلّي السوداني بطريقة جديدة.',
+      en: 'Play, challenge your friends, and experience authentic Sudanese marble action in a fresh mobile format.',
+    },
   ],
   modesFromGame: [
     {
-      name: 'فردي',
-      detail: 'واجهة ذكية بتلعب معاك بنفس قوانين الحوش والفيزياء الحقيقية.',
+      name: { ar: 'فردي', en: 'Solo' },
+      detail: {
+        ar: 'واجهة ذكية بتلعب معاك بنفس قوانين الحوش والفيزياء الحقيقية.',
+        en: 'Smart AI opponent following classic courtyard rules and realistic marble physics.',
+      },
     },
     {
-      name: 'لاعبان',
-      detail: 'اتحدى صاحبك جنبك على نفس الشاشة، وكل واحد يرمي بالدور.',
+      name: { ar: 'لاعبان', en: '2 Players' },
+      detail: {
+        ar: 'اتحدى صاحبك جنبك على نفس الشاشة، وكل واحد يرمي بالدور.',
+        en: 'Challenge a friend right beside you on the same screen, taking turns.',
+      },
     },
     {
-      name: 'واي فاي محلي',
-      detail: 'العب ضد صاحبك على تلفونين عبر نقطة الاتصال بدون إنترنت.',
+      name: { ar: 'واي فاي محلي', en: 'Local Wi-Fi' },
+      detail: {
+        ar: 'العب ضد صاحبك على تلفونين عبر نقطة الاتصال بدون إنترنت.',
+        en: 'Play head-to-head across two phones over hotspot or local Wi-Fi without mobile data.',
+      },
     },
     {
-      name: 'خَرْد وتمرين',
-      detail: 'طوّر زوايا الرمي أو خُش تحدي الخَرْد بمخزون ٣٠ بلّية.',
+      name: { ar: 'خَرْد وتمرين', en: 'Khard & Practice' },
+      detail: {
+        ar: 'طوّر زوايا الرمي أو خُش تحدي الخَرْد بمخزون ٣٠ بلّية.',
+        en: 'Refine your shot angles in Practice or enter Khard duels with a 30-marble stash.',
+      },
     },
   ],
   screenshots: [
     {
       url: getAssetPath('assets/aistudio/Screenshot_2026-12-15-05-40-19-950_com.billi.sudan_af4fd82b.jpg'),
-      title: 'الشاشة الرئيسية – أجواء الحوش السوداني',
-      caption: 'تصميم دافئ مستوحى من الحوش السوداني مع أزرار واضحة وسريعة.',
+      shortLabel: { ar: 'الرئيسية', en: 'Home' },
+      title: {
+        ar: 'الشاشة الرئيسية – أجواء الحوش السوداني',
+        en: 'Home Screen – Sudanese Courtyard Atmosphere',
+      },
+      caption: {
+        ar: 'تصميم دافئ مستوحى من الحوش السوداني مع أزرار واضحة وسريعة.',
+        en: 'Warm Sudanese courtyard backdrop with responsive, intuitive game controls.',
+      },
+      alt: {
+        ar: 'لقطة شاشة الرئيسية في لعبة BILLI',
+        en: 'BILLI Sudanese Marble Duel main home screen screenshot',
+      },
     },
     {
       url: getAssetPath('assets/aistudio/Screenshot_2026-12-15-05-40-26-997_com.billi.sudan_451dbb39.jpg'),
-      title: 'أوضاع اللعب المتنوعة',
-      caption: 'اختر بين اللعب الفردي، لاعبان، تمرين، واي فاي محلي، وتحدي الخَرْد.',
+      shortLabel: { ar: 'الأوضاع', en: 'Modes' },
+      title: {
+        ar: 'أوضاع اللعب المتنوعة',
+        en: 'Multiple Game Modes',
+      },
+      caption: {
+        ar: 'اختر بين اللعب الفردي، لاعبان، تمرين، واي فاي محلي، وتحدي الخَرْد.',
+        en: 'Choose between Solo, 2 Players, Practice, Local Wi-Fi, and Khard Duel.',
+      },
+      alt: {
+        ar: 'لقطة شاشة اختيار أوضاع اللعب في لعبة BILLI',
+        en: 'BILLI game mode selection screen screenshot',
+      },
     },
     {
       url: getAssetPath('assets/aistudio/Screenshot_2026-12-15-05-40-39-704_com.billi.sudan_d00a60c4.jpg'),
-      title: 'المتجر – الجِلّة والمظاهر',
-      caption: 'تشكيلة مميزة من البِلّي مثل الجِلّة الأصلية، عين النيل، وياقوت الجِلّة.',
+      shortLabel: { ar: 'المتجر', en: 'Shop' },
+      title: {
+        ar: 'المتجر – الجِلّة والمظاهر',
+        en: 'In-Game Shop – Marbles & Styles',
+      },
+      caption: {
+        ar: 'تشكيلة مميزة من البِلّي مثل الجِلّة الأصلية، عين النيل، وياقوت الجِلّة.',
+        en: 'Unlockable marble styles including Classic Gilla, Eye of the Nile, and Ruby.',
+      },
+      alt: {
+        ar: 'لقطة شاشة متجر البِلّي والمظاهر في لعبة BILLI',
+        en: 'BILLI marble shop screenshot',
+      },
+    },
+  ] as GameScreenshot[],
+};
+
+export const FARRAR_GAME = {
+  id: 'farrar' as GameId,
+  title: {
+    ar: 'فِرّار: الهروب الكبير',
+    en: 'FARRAR: The Great Escape',
+  },
+  fullEnglishName: 'FARRAR: The Great Escape',
+  arabicName: 'فِرّار',
+  shortTitle: 'FARRAR',
+  subtitle: {
+    ar: 'لعبة أركيد وجري سريع على أندرويد',
+    en: 'Fast-Paced Mobile Arcade Runner',
+  },
+  developer: 'SUDGAMEZ',
+  platform: 'Android',
+  packageName: 'com.sudgamez.farrar',
+  version: '1.0.0',
+  iconUrl: getAssetPath('assets/aistudio/IMG-20261217-WA1413_4ad36f06.jpg'),
+  apkDownloadUrl: FARRAR_APK_DOWNLOAD_URL,
+  apkFileName: 'farrar-1.0.0.apk',
+  // Exact confirmed descriptions provided by the user
+  description: {
+    en: 'Run, dodge, survive, and escape! FARRAR: The Great Escape is an exciting mobile arcade experience where every move matters. Test your reflexes, overcome obstacles, and see how far you can go.',
+    ar: 'اجري، تفادى العقبات، واهرب! فِرّار: الهروب الكبير لعبة أركيد مليانة تحديات وإثارة. اختبر سرعة رد فعلك، تجاوز العقبات، وشوف حتقدر تصل لحد وين!',
+  },
+  screenshots: [
+    {
+      url: getAssetPath('assets/aistudio/Screenshot_2026-12-18-11-17-57-779_com.sudgamez.farrar_64860912.jpg'),
+      shortLabel: { ar: 'الشاشة الرئيسية', en: 'Title Screen' },
+      title: {
+        ar: 'فِرّار: الهروب الكبير – شاشة البداية',
+        en: 'FARRAR: The Great Escape – Main Screen',
+      },
+      caption: {
+        ar: 'واجهة البداية بالهوية العربية الجريئة مع أزرار «اجري!» والمهمات والمتجر والإعدادات.',
+        en: 'Bold Arabic arcade menu screen featuring quick run launch, missions, shop, and settings.',
+      },
+      alt: {
+        ar: 'لقطة الشاشة الرئيسية للعبة فِرّار: الهروب الكبير',
+        en: 'FARRAR: The Great Escape main menu screen screenshot',
+      },
+    },
+    {
+      url: getAssetPath('assets/aistudio/Screenshot_2026-12-18-11-18-06-869_com.sudgamez.farrar_929c5df0.jpg'),
+      shortLabel: { ar: 'ممر المدرسة', en: 'School Corridor' },
+      title: {
+        ar: 'الهروب داخل ممر المدرسة',
+        en: 'School Corridor Dash',
+      },
+      caption: {
+        ar: 'تفادى الحواجز والأزيار داخل الممر المدرسي واجمع العملات الذهبية.',
+        en: 'Weave past corridor hurdles and clay pots while collecting gold coins along the run.',
+      },
+      alt: {
+        ar: 'لقطة لعب من ممر المدرسة في لعبة فِرّار: الهروب الكبير',
+        en: 'FARRAR: The Great Escape school corridor gameplay screenshot',
+      },
+    },
+    {
+      url: getAssetPath('assets/aistudio/Screenshot_2026-12-18-11-19-17-755_com.sudgamez.farrar_634d3a59.jpg'),
+      shortLabel: { ar: 'الساحة والميدان', en: 'Schoolyard Track' },
+      title: {
+        ar: 'الجري في الميدان والساحة',
+        en: 'Open Yard & Track Run',
+      },
+      caption: {
+        ar: 'مسارات سريعة في الميدان الترابي مع تحدي العقبات والحواجز المتتالية.',
+        en: 'Fast reflex sprints across the sandy track dodging stands, barriers, and obstacles.',
+      },
+      alt: {
+        ar: 'لقطة لعب من الميدان الترابي في لعبة فِرّار: الهروب الكبير',
+        en: 'FARRAR: The Great Escape schoolyard track gameplay screenshot',
+      },
+    },
+    {
+      url: getAssetPath('assets/aistudio/Screenshot_2026-12-18-11-19-39-737_com.sudgamez.farrar_ab17d046.jpg'),
+      shortLabel: { ar: 'الحي والشارع', en: 'City Street' },
+      title: {
+        ar: 'المطاردة في شوارع الحي',
+        en: 'Neighborhood Street Escape',
+      },
+      caption: {
+        ar: 'تجاوز عوائق الشارع والمحلات والمركبات في أجواء الحلة السودانية.',
+        en: 'Navigate neighborhood street barriers, shops, and traffic in a vibrant Sudanese street setting.',
+      },
+      alt: {
+        ar: 'لقطة لعب من شوارع الحي في لعبة فِرّار: الهروب الكبير',
+        en: 'FARRAR: The Great Escape neighborhood street gameplay screenshot',
+      },
     },
   ] as GameScreenshot[],
 };

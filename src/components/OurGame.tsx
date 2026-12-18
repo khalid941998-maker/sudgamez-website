@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   Download,
@@ -9,8 +9,10 @@ import {
   ChevronLeft,
   Gamepad2,
   Share2,
+  Package,
 } from 'lucide-react';
 import { BILLI_GAME, getSafeHttpsUrl } from '../data/content';
+import { useLanguage } from '../context/LanguageContext';
 import { GlassMarble, SudaneseGeometricDivider } from './Decorations';
 
 interface OurGameProps {
@@ -18,6 +20,7 @@ interface OurGameProps {
 }
 
 export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
+  const { lang, isRtl } = useLanguage();
   const [selectedShotIdx, setSelectedShotIdx] = useState(0);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [activeModeIdx, setActiveModeIdx] = useState(0);
@@ -36,9 +39,26 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
     setLightboxIdx((lightboxIdx - 1 + BILLI_GAME.screenshots.length) % BILLI_GAME.screenshots.length);
   };
 
+  useEffect(() => {
+    if (lightboxIdx === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightboxIdx(null);
+      } else if (e.key === 'ArrowRight') {
+        if (isRtl) handlePrev();
+        else handleNext();
+      } else if (e.key === 'ArrowLeft') {
+        if (isRtl) handleNext();
+        else handlePrev();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
+
   return (
     <section
-      id="our-game"
+      id="billi"
       className="relative py-20 sm:py-28 lg:py-32 bg-billi-arena overflow-hidden"
     >
       <SudaneseGeometricDivider className="mb-12 sm:mb-16" />
@@ -46,15 +66,15 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* المسرح الرئيسي لعرض لعبة BILLI */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
-          {/* العمود الأيمن (في RTL): العنوان، القصة السودانية، أوضاع اللعب، وزر التحميل البارز */}
+          {/* العمود النصي: العنوان، القصة، أوضاع اللعب، وزر التحميل البارز */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 space-y-7 text-right"
+            className={`lg:col-span-6 space-y-7 ${isRtl ? 'text-right' : 'text-left'}`}
           >
-            {/* قفل أيقونة اللعبة الرسمية والعنوان */}
+            {/* أيقونة اللعبة الرسمية والعنوان */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
               <div className="relative shrink-0 self-start">
                 <div
@@ -63,26 +83,40 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
                 />
                 <img
                   src={BILLI_GAME.iconUrl}
-                  alt="أيقونة لعبة BILLI الرسمية"
-                  className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-contain bg-white p-1 border-2 border-amber-400/70 shadow-[0_14px_30px_rgba(14,165,233,0.28)]"
+                  alt={
+                    lang === 'ar'
+                      ? 'أيقونة لعبة BILLI الرسمية'
+                      : 'BILLI – Sudanese Marble Duel official game icon'
+                  }
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
+                  className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-contain bg-white p-1 border-2 border-amber-400/70 shadow-[0_14px_30px_rgba(14,165,233,0.28)]"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <div className="text-xs sm:text-sm font-bold text-amber-400 tracking-wide">
-                  إصدارنا الأول · لعبة سودانية أصيلة
+                  {lang === 'ar'
+                    ? 'إصدارنا الأول · لعبة سودانية أصيلة'
+                    : 'Debut Release · Authentic Sudanese Marble Game'}
                 </div>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-black text-white leading-[1.18] tracking-tight">
                   <span className="text-sky-400">BILLI</span>{' '}
                   <span className="text-amber-400">–</span>{' '}
-                  <span>تحدي البِلّي السوداني</span>
+                  <span>{BILLI_GAME.subtitle[lang]}</span>
                 </h2>
               </div>
             </div>
 
-            {/* الوصف العربي الكامل كما هو بدون تعديل أو اختصار */}
-            <div className="space-y-3.5 text-base sm:text-lg text-slate-200 leading-[1.85] font-body border-r-2 border-amber-400/50 pr-4 sm:pr-5">
+            {/* الوصف الكامل */}
+            <div
+              className={`space-y-3.5 text-base sm:text-lg text-slate-200 leading-[1.85] font-body ${
+                isRtl
+                  ? 'border-r-2 border-amber-400/50 pr-4 sm:pr-5'
+                  : 'border-l-2 border-amber-400/50 pl-4 sm:pl-5'
+              }`}
+            >
               {BILLI_GAME.descriptionParagraphs.map((paragraph, idx) => (
                 <p
                   key={idx}
@@ -92,7 +126,7 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
                       : ''
                   }
                 >
-                  {paragraph}
+                  {paragraph[lang]}
                 </p>
               ))}
             </div>
@@ -101,7 +135,7 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
             <div className="space-y-3 pt-1">
               <div className="flex items-center gap-2 text-xs font-bold text-sky-300">
                 <Gamepad2 className="w-4 h-4 text-amber-400" />
-                <span>أوضاع اللعب داخل BILLI</span>
+                <span>{lang === 'ar' ? 'أوضاع اللعب داخل BILLI' : 'Game Modes in BILLI'}</span>
               </div>
 
               <div className="flex flex-wrap gap-2">
@@ -109,7 +143,7 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
                   const isActive = activeModeIdx === idx;
                   return (
                     <button
-                      key={mode.name}
+                      key={mode.name.en}
                       type="button"
                       onClick={() => setActiveModeIdx(idx)}
                       className={`px-3.5 py-2 min-h-[40px] rounded-xl font-display font-bold text-xs sm:text-sm transition-all cursor-pointer ${
@@ -118,14 +152,14 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
                           : 'bg-[#0d192e] text-slate-300 hover:text-white border border-slate-700/80 hover:border-sky-400/50'
                       }`}
                     >
-                      {mode.name}
+                      {mode.name[lang]}
                     </button>
                   );
                 })}
               </div>
 
               <p className="text-xs sm:text-sm text-slate-300 bg-[#081121]/85 border border-slate-800/90 rounded-xl px-4 py-3 leading-relaxed">
-                {BILLI_GAME.modesFromGame[activeModeIdx].detail}
+                {BILLI_GAME.modesFromGame[activeModeIdx].detail[lang]}
               </p>
             </div>
 
@@ -135,21 +169,29 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
                 {safeApkUrl ? (
                   <a
                     href={safeApkUrl}
-                    download
+                    download={BILLI_GAME.apkFileName}
                     rel="noopener noreferrer"
-                    className="btn-game-gold min-h-[56px] px-9 py-4 rounded-2xl text-slate-950 font-display font-black text-base sm:text-lg flex items-center justify-center gap-3"
+                    className="btn-game-gold min-h-[56px] px-8 py-4 rounded-2xl text-slate-950 font-display font-black text-base sm:text-lg flex items-center justify-center gap-3"
                   >
-                    <Download className="w-5 h-5" />
-                    <span>حمّل اللعبة</span>
+                    <Download className="w-5 h-5 shrink-0" />
+                    <span>
+                      {lang === 'ar'
+                        ? `حمّل Android APK (إصدار ${BILLI_GAME.version})`
+                        : `Download Android APK (v${BILLI_GAME.version})`}
+                    </span>
                   </a>
                 ) : (
                   <button
                     type="button"
                     onClick={onOpenApkModal}
-                    className="btn-game-gold min-h-[56px] px-9 py-4 rounded-2xl text-slate-950 font-display font-black text-base sm:text-lg flex items-center justify-center gap-3 cursor-pointer"
+                    className="btn-game-gold min-h-[56px] px-8 py-4 rounded-2xl text-slate-950 font-display font-black text-base sm:text-lg flex items-center justify-center gap-3 cursor-pointer"
                   >
-                    <Download className="w-5 h-5" />
-                    <span>حمّل اللعبة</span>
+                    <Download className="w-5 h-5 shrink-0" />
+                    <span>
+                      {lang === 'ar'
+                        ? `حمّل Android APK (إصدار ${BILLI_GAME.version})`
+                        : `Download Android APK (v${BILLI_GAME.version})`}
+                    </span>
                   </button>
                 )}
 
@@ -160,20 +202,33 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
                     rel="noopener noreferrer"
                     className="btn-game-navy min-h-[56px] px-6 py-4 rounded-2xl text-white border border-sky-400/35 hover:border-sky-400/70 font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2.5"
                   >
-                    <Share2 className="w-4 h-4 text-sky-400" />
-                    <span>صفحة BILLI على فيسبوك</span>
+                    <Share2 className="w-4 h-4 text-sky-400 shrink-0" />
+                    <span>
+                      {lang === 'ar' ? 'صفحة BILLI على فيسبوك' : 'BILLI on Facebook'}
+                    </span>
                   </a>
                 )}
               </div>
 
-              <div className="flex items-center justify-center sm:justify-start gap-2 text-xs sm:text-sm text-slate-300">
-                <Smartphone className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>متوافقة مع هواتف {BILLI_GAME.platform}</span>
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-300">
+                <span className="inline-flex items-center gap-1.5">
+                  <Smartphone className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>
+                    {lang === 'ar'
+                      ? `متوافقة مع هواتف ${BILLI_GAME.platform}`
+                      : `Built for ${BILLI_GAME.platform} phones`}
+                  </span>
+                </span>
+                <span aria-hidden="true" className="text-slate-600">·</span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-300">
+                  <Package className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>Android APK · v{BILLI_GAME.version}</span>
+                </span>
               </div>
             </div>
           </motion.div>
 
-          {/* العمود الأيسر (في RTL): منصة عرض لقطة الشاشة الحقيقية الضخمة بعمق ثلاثي الأبعاد */}
+          {/* العمود البصري: منصة عرض لقطة الشاشة الحقيقية الضخمة بعمق ثلاثي الأبعاد */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -183,13 +238,11 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
           >
             {/* المسرح الدائري المحيط باللقطة */}
             <div className="relative w-full max-w-[440px] flex items-center justify-center py-4 sm:py-6">
-              {/* هالات الإضاءة الخلفية */}
               <div
                 aria-hidden="true"
                 className="absolute inset-0 rounded-full bg-gradient-to-tr from-sky-500/20 via-amber-400/20 to-emerald-500/15 blur-3xl pointer-events-none"
               />
 
-              {/* حلقة البِلّي الزخرفية خلف الجهاز */}
               <div
                 aria-hidden="true"
                 className="absolute w-[90%] aspect-square rounded-full border border-amber-400/20 pointer-events-none"
@@ -213,37 +266,50 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
                 <GlassMarble variant="ruby" size={32} />
               </div>
 
-              {/* لقطة شاشة ثانوية خلفية تمنح عمقاً وطبقات (تظهر في الشاشات المتوسطة والكبيرة) */}
+              {/* لقطة شاشة ثانوية خلفية */}
               <div
                 aria-hidden="true"
-                className="hidden sm:block absolute left-2 md:left-0 top-12 w-[58%] rounded-[2rem] p-1.5 bg-slate-900/90 border border-slate-700/70 shadow-2xl -rotate-6 opacity-65 pointer-events-none transition-all duration-300"
+                className={`hidden sm:block absolute top-12 w-[58%] rounded-[2rem] p-1.5 bg-slate-900/90 border border-slate-700/70 shadow-2xl opacity-65 pointer-events-none transition-all duration-300 ${
+                  isRtl ? 'left-2 md:left-0 -rotate-6' : 'right-2 md:right-0 rotate-6'
+                }`}
               >
                 <img
                   src={BILLI_GAME.screenshots[secondaryShotIdx].url}
                   alt=""
-                  className="w-full aspect-[9/19] object-cover object-top rounded-[1.6rem]"
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
+                  className="w-full aspect-[9/19] object-cover object-top rounded-[1.6rem]"
                 />
               </div>
 
-              {/* إطار الهاتف الرئيسي البارز الذي يعرض لقطة اللعب الفعلية بوضوح تام */}
+              {/* إطار الهاتف الرئيسي البارز */}
               <div className="relative z-20 w-[78%] sm:w-[68%] group">
                 <button
                   type="button"
                   onClick={() => setLightboxIdx(selectedShotIdx)}
                   className="w-full block rounded-[2.4rem] p-2.5 bg-gradient-to-b from-amber-300/70 via-slate-700 to-slate-900 shadow-[0_30px_70px_-10px_rgba(0,0,0,0.9)] transition-transform duration-300 hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer"
-                  aria-label={`تكبير لقطة الشاشة: ${BILLI_GAME.screenshots[selectedShotIdx].title}`}
+                  aria-label={
+                    lang === 'ar'
+                      ? `تكبير لقطة الشاشة: ${BILLI_GAME.screenshots[selectedShotIdx].title.ar}`
+                      : `Zoom screenshot: ${BILLI_GAME.screenshots[selectedShotIdx].title.en}`
+                  }
                 >
                   <div className="relative rounded-[1.9rem] overflow-hidden bg-[#050912] border border-slate-800">
                     <img
                       src={BILLI_GAME.screenshots[selectedShotIdx].url}
-                      alt={BILLI_GAME.screenshots[selectedShotIdx].title}
-                      className="w-full max-h-[540px] object-contain bg-[#060b14] transition-transform duration-500 group-hover:scale-[1.02]"
+                      alt={BILLI_GAME.screenshots[selectedShotIdx].alt[lang]}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
+                      className="w-full max-h-[540px] object-contain bg-[#060b14] transition-transform duration-500 group-hover:scale-[1.02]"
                     />
 
-                    {/* أيقونة التكبير عند التمرير */}
-                    <span className="absolute top-4 left-4 p-2.5 rounded-xl bg-black/75 text-white border border-white/15 opacity-85 group-hover:opacity-100 group-hover:bg-amber-400 group-hover:text-slate-950 transition-all shadow-lg">
+                    <span
+                      className={`absolute top-4 ${
+                        isRtl ? 'left-4' : 'right-4'
+                      } p-2.5 rounded-xl bg-black/75 text-white border border-white/15 opacity-85 group-hover:opacity-100 group-hover:bg-amber-400 group-hover:text-slate-950 transition-all shadow-lg`}
+                    >
                       <Maximize2 className="w-4 h-4" />
                     </span>
                   </div>
@@ -261,7 +327,9 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
                       key={shot.url}
                       type="button"
                       onClick={() => setSelectedShotIdx(idx)}
-                      className={`p-2 rounded-2xl border transition-all text-right flex items-center gap-2 cursor-pointer ${
+                      className={`p-2 rounded-2xl border transition-all flex items-center gap-2 cursor-pointer ${
+                        isRtl ? 'text-right' : 'text-left'
+                      } ${
                         isSelected
                           ? 'bg-[#10203a] border-amber-400 shadow-lg shadow-amber-500/15'
                           : 'bg-[#081121]/85 border-slate-800 hover:border-slate-600'
@@ -270,15 +338,17 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
                       <img
                         src={shot.url}
                         alt=""
-                        className="w-9 h-12 rounded-lg object-cover shrink-0 border border-slate-700"
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
+                        className="w-9 h-12 rounded-lg object-cover object-top shrink-0 border border-slate-700"
                       />
                       <span
                         className={`text-[11px] sm:text-xs font-display font-bold leading-snug line-clamp-2 ${
                           isSelected ? 'text-amber-300' : 'text-slate-300'
                         }`}
                       >
-                        {idx === 0 ? 'الرئيسية' : idx === 1 ? 'الأوضاع' : 'المتجر'}
+                        {shot.shortLabel[lang]}
                       </span>
                     </button>
                   );
@@ -287,10 +357,12 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
 
               <div className="text-center text-xs text-slate-400">
                 <span className="text-amber-300 font-semibold">
-                  {BILLI_GAME.screenshots[selectedShotIdx].title}
+                  {BILLI_GAME.screenshots[selectedShotIdx].title[lang]}
                 </span>
                 <span className="mx-1.5 text-slate-600" aria-hidden="true">·</span>
-                <span>اضغط على الشاشة للتكبير</span>
+                <span>
+                  {lang === 'ar' ? 'اضغط على الشاشة للتكبير' : 'Click screenshot to enlarge'}
+                </span>
               </div>
             </div>
           </motion.div>
@@ -303,18 +375,18 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/92 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
-          aria-label="عرض صورة لعبة BILLI"
+          aria-label={lang === 'ar' ? 'عرض صورة لعبة BILLI' : 'BILLI screenshot viewer'}
         >
           <div className="relative w-full max-w-2xl bg-[#0c172b] border border-amber-400/30 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 bg-[#070f1d]">
               <div className="text-xs sm:text-sm font-display font-bold text-white truncate">
-                {BILLI_GAME.screenshots[lightboxIdx].title}
+                {BILLI_GAME.screenshots[lightboxIdx].title[lang]}
               </div>
               <button
                 type="button"
                 onClick={() => setLightboxIdx(null)}
                 className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-300 hover:text-white rounded-xl hover:bg-slate-800 transition-colors cursor-pointer"
-                aria-label="إغلاق العرض"
+                aria-label={lang === 'ar' ? 'إغلاق العرض' : 'Close viewer'}
               >
                 <X className="w-5 h-5" />
               </button>
@@ -323,33 +395,33 @@ export const OurGame: React.FC<OurGameProps> = ({ onOpenApkModal }) => {
             <div className="relative flex-1 bg-[#04080f] flex items-center justify-center p-3 overflow-hidden">
               <img
                 src={BILLI_GAME.screenshots[lightboxIdx].url}
-                alt={BILLI_GAME.screenshots[lightboxIdx].title}
-                className="max-h-[72vh] w-auto object-contain rounded-xl"
+                alt={BILLI_GAME.screenshots[lightboxIdx].alt[lang]}
                 referrerPolicy="no-referrer"
+                className="max-h-[72vh] w-auto object-contain rounded-xl"
               />
 
               <button
                 type="button"
-                onClick={handlePrev}
+                onClick={isRtl ? handlePrev : handleNext}
                 className="absolute right-3 p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-black/75 hover:bg-amber-400 text-white hover:text-slate-950 border border-white/15 transition-colors cursor-pointer"
-                aria-label="الصورة السابقة"
+                aria-label={isRtl ? 'الصورة السابقة' : 'Next screenshot'}
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
 
               <button
                 type="button"
-                onClick={handleNext}
+                onClick={isRtl ? handleNext : handlePrev}
                 className="absolute left-3 p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-black/75 hover:bg-amber-400 text-white hover:text-slate-950 border border-white/15 transition-colors cursor-pointer"
-                aria-label="الصورة التالية"
+                aria-label={isRtl ? 'الصورة التالية' : 'Previous screenshot'}
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
             </div>
 
             <div className="px-5 py-3 bg-[#070f1d] border-t border-slate-800 text-xs text-slate-300 flex items-center justify-between gap-3">
-              <span>{BILLI_GAME.screenshots[lightboxIdx].caption}</span>
-              <span className="font-mono text-amber-400 shrink-0">
+              <span>{BILLI_GAME.screenshots[lightboxIdx].caption[lang]}</span>
+              <span dir="ltr" className="font-mono tabular-nums text-amber-400 shrink-0">
                 {lightboxIdx + 1} / {BILLI_GAME.screenshots.length}
               </span>
             </div>
