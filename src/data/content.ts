@@ -48,7 +48,7 @@ export const BILLI_APK_DOWNLOAD_URL =
   'https://pmrvhyjqrqtptwanzfix.supabase.co/storage/v1/object/public/billi-releases/billi-1.0.apk';
 
 export const FARRAR_APK_DOWNLOAD_URL =
-  'https://raw.githubusercontent.com/khalid941998-maker/sudgamez-website/main/public/farrar-1.0.1.apk';
+  'https://github.com/khalid941998-maker/sudgamez-website/releases/download/farrar-v1.0.1/farrar-1.0.1.apk';
 
 export interface GameScreenshot {
   url: string;
