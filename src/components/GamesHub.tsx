@@ -4,6 +4,7 @@ import { Download, Smartphone, ArrowUpRight, Sparkles } from 'lucide-react';
 import {
   BILLI_GAME,
   FARRAR_GAME,
+  KHARTOUM_GAME,
   GameId,
   STUDIO_DETAILS,
   getSafeHttpsUrl,
@@ -20,6 +21,7 @@ export const GamesHub: React.FC<GamesHubProps> = ({ onOpenApkModal }) => {
 
   const billiSafeApkUrl = getSafeHttpsUrl(BILLI_GAME.apkDownloadUrl);
   const farrarSafeApkUrl = getSafeHttpsUrl(FARRAR_GAME.apkDownloadUrl);
+  const khartoumSafeApkUrl = getSafeHttpsUrl(KHARTOUM_GAME.apkDownloadUrl);
 
   const cards = [
     {
@@ -38,6 +40,7 @@ export const GamesHub: React.FC<GamesHubProps> = ({ onOpenApkModal }) => {
       previewAlt: BILLI_GAME.screenshots[0].alt[lang],
       platform: BILLI_GAME.platform,
       version: BILLI_GAME.version,
+      priceLabel: lang === 'ar' ? 'مجانية' : 'FREE',
       packageName: BILLI_GAME.packageName,
       safeApkUrl: billiSafeApkUrl,
       apkFileName: BILLI_GAME.apkFileName,
@@ -63,6 +66,7 @@ export const GamesHub: React.FC<GamesHubProps> = ({ onOpenApkModal }) => {
       previewAlt: FARRAR_GAME.screenshots[0].alt[lang],
       platform: FARRAR_GAME.platform,
       version: FARRAR_GAME.version,
+      priceLabel: lang === 'ar' ? 'مجانية' : 'FREE',
       packageName: FARRAR_GAME.packageName,
       safeApkUrl: farrarSafeApkUrl,
       apkFileName: FARRAR_GAME.apkFileName,
@@ -71,6 +75,35 @@ export const GamesHub: React.FC<GamesHubProps> = ({ onOpenApkModal }) => {
       accentText: 'text-orange-400',
       ctaClass: 'btn-game-orange text-white',
       iconFrameClass: 'bg-[#120b08] p-0.5 border-orange-400/65',
+    },
+    {
+      id: 'khartoum' as GameId,
+      sectionHref: '#khartoum',
+      title: KHARTOUM_GAME.title[lang],
+      shortTitle: lang === 'ar' ? 'الخرطوم' : KHARTOUM_GAME.shortTitle,
+      secondaryTitle:
+        lang === 'ar'
+          ? KHARTOUM_GAME.fullEnglishName
+          : KHARTOUM_GAME.arabicName,
+      summary: KHARTOUM_GAME.description[lang],
+      iconUrl: KHARTOUM_GAME.iconUrl,
+      iconAlt:
+        lang === 'ar'
+          ? 'أيقونة لعبة الخرطوم: عاصمة بتنبض الرسمية'
+          : 'Khartoum: A City That Never Stops Beating official game icon',
+      previewUrl: KHARTOUM_GAME.screenshots[0].url,
+      previewAlt: KHARTOUM_GAME.screenshots[0].alt[lang],
+      platform: KHARTOUM_GAME.platform,
+      version: KHARTOUM_GAME.version,
+      priceLabel: KHARTOUM_GAME.priceLabel[lang],
+      packageName: KHARTOUM_GAME.packageName,
+      safeApkUrl: khartoumSafeApkUrl,
+      apkFileName: KHARTOUM_GAME.apkFileName,
+      accentBorder: 'border-emerald-500/35 hover:border-emerald-400/70',
+      accentGlow: 'from-emerald-500/15 via-sky-500/10 to-transparent',
+      accentText: 'text-emerald-400',
+      ctaClass: 'btn-game-emerald text-slate-950',
+      iconFrameClass: 'bg-[#071419] p-0.5 border-emerald-400/65',
     },
   ];
 
@@ -107,8 +140,8 @@ export const GamesHub: React.FC<GamesHubProps> = ({ onOpenApkModal }) => {
           </p>
         </motion.div>
 
-        {/* Equal-importance dual game cards: BILLI & FARRAR */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 sm:gap-8 items-stretch">
+        {/* Published Games Grid: BILLI, FARRAR & Khartoum */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch">
           {cards.map((game, index) => (
             <motion.article
               key={game.id}
@@ -116,7 +149,7 @@ export const GamesHub: React.FC<GamesHubProps> = ({ onOpenApkModal }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className={`relative rounded-[2rem] bg-[#0b1528] border ${game.accentBorder} p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.8)] transition-colors overflow-hidden`}
+              className={`relative rounded-[2rem] bg-[#0b1528] border ${game.accentBorder} p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.8)] transition-colors overflow-hidden`}
             >
               {/* Ambient gradient wash */}
               <div
@@ -126,27 +159,27 @@ export const GamesHub: React.FC<GamesHubProps> = ({ onOpenApkModal }) => {
 
               <div className="relative z-10 space-y-5">
                 {/* Header lockup: Official Game Icon + Title + Unboxed metadata */}
-                <div className="flex items-start gap-4 sm:gap-5">
+                <div className="flex items-start gap-4">
                   <img
                     src={game.iconUrl}
                     alt={game.iconAlt}
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    className={`w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-contain border-2 shrink-0 shadow-xl ${game.iconFrameClass}`}
+                    className={`w-18 h-18 sm:w-20 sm:h-20 rounded-2xl object-contain border-2 shrink-0 shadow-xl ${game.iconFrameClass}`}
                   />
 
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div
                       dir="ltr"
-                      className={`text-xs font-mono font-semibold ${game.accentText} ${
+                      className={`text-xs font-mono font-semibold ${game.accentText} truncate ${
                         isRtl ? 'text-right' : 'text-left'
                       }`}
                     >
                       {game.secondaryTitle}
                     </div>
 
-                    <h3 className="font-display text-2xl sm:text-3xl font-black text-white leading-tight">
+                    <h3 className="font-display text-xl sm:text-2xl font-black text-white leading-tight">
                       {game.title}
                     </h3>
 
@@ -156,19 +189,19 @@ export const GamesHub: React.FC<GamesHubProps> = ({ onOpenApkModal }) => {
                         <span>{game.platform}</span>
                       </span>
                       <span aria-hidden="true" className="text-slate-600">·</span>
-                      <span className="font-mono tabular-nums text-slate-300">
+                      <span className="font-mono tabular-nums text-slate-200">
                         v{game.version}
                       </span>
                       <span aria-hidden="true" className="text-slate-600">·</span>
-                      <span dir="ltr" className="font-mono text-slate-400 truncate">
-                        {game.packageName}
+                      <span className="font-display font-bold text-amber-300">
+                        {game.priceLabel}
                       </span>
                     </div>
                   </div>
                 </div>
 
                 {/* Description */}
-                <p className="text-sm sm:text-base text-slate-200 leading-[1.8] font-body">
+                <p className="text-sm text-slate-200 leading-[1.8] font-body">
                   {game.summary}
                 </p>
 
@@ -177,70 +210,73 @@ export const GamesHub: React.FC<GamesHubProps> = ({ onOpenApkModal }) => {
                   href={game.sectionHref}
                   className="group relative block rounded-2xl overflow-hidden bg-[#060b14] border border-slate-800/90 hover:border-amber-400/50 transition-colors"
                 >
-                  <div className="flex items-center gap-4 p-3 sm:p-4">
+                  <div className="flex items-center gap-3.5 p-3">
                     <img
                       src={game.previewUrl}
                       alt={game.previewAlt}
                       loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"
-                      className="w-16 h-28 sm:w-20 sm:h-32 rounded-xl object-cover object-top border border-slate-700/80 shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="w-16 h-26 rounded-xl object-cover object-top border border-slate-700/80 shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
                     />
-                    <div className="min-w-0 flex-1 space-y-1.5">
-                      <div className="font-display font-bold text-sm sm:text-base text-white group-hover:text-amber-300 transition-colors flex items-center gap-1.5">
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="font-display font-bold text-sm text-white group-hover:text-amber-300 transition-colors flex items-center gap-1.5">
                         <span>
                           {lang === 'ar'
-                            ? `عرض صفحة ${game.shortTitle} ومعرض الصور`
-                            : `Explore ${game.shortTitle} Details & Gallery`}
+                            ? `عرض صفحة ${game.shortTitle} والصور`
+                            : `Explore ${game.shortTitle} & Gallery`}
                         </span>
                         <ArrowUpRight className="w-4 h-4 shrink-0" />
                       </div>
-                      <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                      <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
                         {lang === 'ar'
-                          ? 'اطّلع على القصة الكاملة، لقطات اللعب الحقيقية، ومعلومات النسخة.'
-                          : 'View full details, official gameplay screenshots, and release package info.'}
+                          ? 'اطّلع على التفاصيل الكاملة، لقطات اللعب الحقيقية، ومعلومات النسخة.'
+                          : 'View full details, official screenshots, and Android release info.'}
                       </p>
+                      <div dir="ltr" className="text-[11px] font-mono text-slate-500 truncate">
+                        {game.packageName}
+                      </div>
                     </div>
                   </div>
                 </a>
               </div>
 
               {/* Action row */}
-              <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 border-t border-slate-800/80">
+              <div className="relative z-10 flex flex-col gap-2.5 pt-2 border-t border-slate-800/80">
                 {game.safeApkUrl ? (
                   <a
                     href={game.safeApkUrl}
                     download={game.apkFileName}
                     rel="noopener noreferrer"
-                    className={`${game.ctaClass} flex-1 min-h-[50px] px-5 py-3 rounded-2xl font-display font-black text-sm flex items-center justify-center gap-2.5 whitespace-nowrap`}
+                    className={`${game.ctaClass} w-full min-h-[48px] px-4 py-3 rounded-2xl font-display font-black text-sm flex items-center justify-center gap-2 whitespace-nowrap`}
                   >
                     <Download className="w-4 h-4 shrink-0" />
                     <span>
                       {lang === 'ar'
-                        ? `تحميل Android APK (${game.version})`
-                        : `Download Android APK (v${game.version})`}
+                        ? `تحميل APK (${game.version})`
+                        : `DOWNLOAD APK (v${game.version})`}
                     </span>
                   </a>
                 ) : (
                   <button
                     type="button"
                     onClick={() => onOpenApkModal(game.id)}
-                    className={`${game.ctaClass} flex-1 min-h-[50px] px-5 py-3 rounded-2xl font-display font-black text-sm flex items-center justify-center gap-2.5 whitespace-nowrap cursor-pointer`}
+                    className={`${game.ctaClass} w-full min-h-[48px] px-4 py-3 rounded-2xl font-display font-black text-sm flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer`}
                   >
                     <Download className="w-4 h-4 shrink-0" />
                     <span>
                       {lang === 'ar'
-                        ? `تحميل Android APK (${game.version})`
-                        : `Download Android APK (v${game.version})`}
+                        ? `تحميل APK (${game.version})`
+                        : `DOWNLOAD APK (v${game.version})`}
                     </span>
                   </button>
                 )}
 
                 <a
                   href={game.sectionHref}
-                  className="btn-game-navy min-h-[50px] px-5 py-3 rounded-2xl text-slate-200 hover:text-amber-300 border border-slate-700/80 hover:border-amber-400/50 font-display font-bold text-sm flex items-center justify-center gap-2 whitespace-nowrap"
+                  className="btn-game-navy w-full min-h-[44px] px-4 py-2.5 rounded-2xl text-slate-200 hover:text-amber-300 border border-slate-700/80 hover:border-amber-400/50 font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 whitespace-nowrap"
                 >
-                  <span>{lang === 'ar' ? 'التفاصيل والصور' : 'Details & Gallery'}</span>
+                  <span>{lang === 'ar' ? 'التفاصيل ومعرض الصور' : 'Details & Gallery'}</span>
                 </a>
               </div>
             </motion.article>

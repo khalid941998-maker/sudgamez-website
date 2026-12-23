@@ -3,6 +3,7 @@ import { X, Smartphone, Clock, Mail, Download } from 'lucide-react';
 import {
   BILLI_GAME,
   FARRAR_GAME,
+  KHARTOUM_GAME,
   GameId,
   STUDIO_DETAILS,
   getSafeHttpsUrl,
@@ -31,6 +32,18 @@ export const ApkModal: React.FC<ApkModalProps> = ({ gameId, onClose }) => {
           packageName: FARRAR_GAME.packageName,
           accentBorder: 'border-orange-400/35',
           ctaClass: 'btn-game-orange text-white',
+        }
+      : gameId === 'khartoum'
+      ? {
+          title: KHARTOUM_GAME.title[lang],
+          shortTitle: KHARTOUM_GAME.shortTitle,
+          iconUrl: KHARTOUM_GAME.iconUrl,
+          apkDownloadUrl: KHARTOUM_GAME.apkDownloadUrl,
+          apkFileName: KHARTOUM_GAME.apkFileName,
+          version: KHARTOUM_GAME.version,
+          packageName: KHARTOUM_GAME.packageName,
+          accentBorder: 'border-emerald-400/35',
+          ctaClass: 'btn-game-emerald text-slate-950',
         }
       : {
           title: BILLI_GAME.title[lang],

@@ -14,6 +14,7 @@ export const Navbar: React.FC = () => {
           { label: 'ألعابنا', href: '#our-game' },
           { label: 'بِلّي', href: '#billi' },
           { label: 'فِرّار', href: '#farrar' },
+          { label: 'الخرطوم', href: '#khartoum' },
           { label: 'عن الاستوديو', href: '#about' },
           { label: 'تواصل معنا', href: '#contact' },
         ]
@@ -22,6 +23,7 @@ export const Navbar: React.FC = () => {
           { label: 'Games', href: '#our-game' },
           { label: 'BILLI', href: '#billi' },
           { label: 'FARRAR', href: '#farrar' },
+          { label: 'Khartoum', href: '#khartoum' },
           { label: 'About', href: '#about' },
           { label: 'Contact', href: '#contact' },
         ];

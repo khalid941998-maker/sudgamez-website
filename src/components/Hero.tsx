@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Gamepad2, Mail, ChevronDown, ArrowDownLeft, ArrowDownRight } from 'lucide-react';
-import { STUDIO_DETAILS, BILLI_GAME, FARRAR_GAME } from '../data/content';
+import { STUDIO_DETAILS, BILLI_GAME, FARRAR_GAME, KHARTOUM_GAME } from '../data/content';
 import { useLanguage } from '../context/LanguageContext';
 import { GlassMarble, MeroiticPyramidBackdrop } from './Decorations';
 
@@ -137,48 +137,69 @@ export const Hero: React.FC = () => {
               </div>
             </div>
 
-            {/* روابط فورية متساوية الأهمية للعبتي الاستوديو */}
-            <div className="w-full max-w-[440px] grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* روابط فورية لألعاب الاستوديو الثلاث */}
+            <div className="w-full max-w-[520px] grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <a
                 href="#billi"
-                className="group flex items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-[#0c172b]/90 hover:bg-[#122240] border border-sky-400/25 hover:border-amber-400/60 shadow-xl transition-all duration-200 hover:-translate-y-0.5"
+                className="group flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-[#0c172b]/90 hover:bg-[#122240] border border-sky-400/25 hover:border-amber-400/60 shadow-xl transition-all duration-200 hover:-translate-y-0.5"
               >
                 <img
                   src={BILLI_GAME.iconUrl}
                   alt={lang === 'ar' ? 'أيقونة لعبة BILLI' : 'BILLI game icon'}
                   referrerPolicy="no-referrer"
-                  className="w-11 h-11 rounded-xl object-contain bg-white p-0.5 shrink-0 shadow-md"
+                  className="w-10 h-10 rounded-xl object-contain bg-white p-0.5 shrink-0 shadow-md"
                 />
                 <div className={`min-w-0 flex-1 ${isRtl ? 'text-right' : 'text-left'}`}>
-                  <div className="text-[11px] font-bold text-sky-400">
-                    Android · v{BILLI_GAME.version}
+                  <div className="text-[10px] font-bold text-sky-400">
+                    v{BILLI_GAME.version}
                   </div>
-                  <div className="font-display font-extrabold text-sm text-white group-hover:text-amber-300 transition-colors truncate">
+                  <div className="font-display font-extrabold text-xs text-white group-hover:text-amber-300 transition-colors truncate">
                     {BILLI_GAME.shortTitle}
                   </div>
                 </div>
-                <ArrowIcon className="w-4 h-4 text-slate-400 group-hover:text-amber-400 transition-colors shrink-0" />
+                <ArrowIcon className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-400 transition-colors shrink-0" />
               </a>
 
               <a
                 href="#farrar"
-                className="group flex items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-[#130e18]/90 hover:bg-[#1d1422] border border-orange-400/30 hover:border-orange-400/70 shadow-xl transition-all duration-200 hover:-translate-y-0.5"
+                className="group flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-[#130e18]/90 hover:bg-[#1d1422] border border-orange-400/30 hover:border-orange-400/70 shadow-xl transition-all duration-200 hover:-translate-y-0.5"
               >
                 <img
                   src={FARRAR_GAME.iconUrl}
                   alt={lang === 'ar' ? 'أيقونة لعبة فِرّار' : 'FARRAR game icon'}
                   referrerPolicy="no-referrer"
-                  className="w-11 h-11 rounded-xl object-contain bg-[#120b08] p-0.5 shrink-0 shadow-md"
+                  className="w-10 h-10 rounded-xl object-contain bg-[#120b08] p-0.5 shrink-0 shadow-md"
                 />
                 <div className={`min-w-0 flex-1 ${isRtl ? 'text-right' : 'text-left'}`}>
-                  <div className="text-[11px] font-bold text-orange-400">
-                    Android · v{FARRAR_GAME.version}
+                  <div className="text-[10px] font-bold text-orange-400">
+                    v{FARRAR_GAME.version}
                   </div>
-                  <div className="font-display font-extrabold text-sm text-white group-hover:text-orange-300 transition-colors truncate">
+                  <div className="font-display font-extrabold text-xs text-white group-hover:text-orange-300 transition-colors truncate">
                     {lang === 'ar' ? FARRAR_GAME.arabicName : FARRAR_GAME.shortTitle}
                   </div>
                 </div>
-                <ArrowIcon className="w-4 h-4 text-slate-400 group-hover:text-orange-400 transition-colors shrink-0" />
+                <ArrowIcon className="w-3.5 h-3.5 text-slate-400 group-hover:text-orange-400 transition-colors shrink-0" />
+              </a>
+
+              <a
+                href="#khartoum"
+                className="group flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-[#07161a]/90 hover:bg-[#0d2228] border border-emerald-400/30 hover:border-emerald-400/70 shadow-xl transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <img
+                  src={KHARTOUM_GAME.iconUrl}
+                  alt={lang === 'ar' ? 'أيقونة لعبة الخرطوم' : 'Khartoum game icon'}
+                  referrerPolicy="no-referrer"
+                  className="w-10 h-10 rounded-xl object-contain bg-[#071419] p-0.5 shrink-0 shadow-md"
+                />
+                <div className={`min-w-0 flex-1 ${isRtl ? 'text-right' : 'text-left'}`}>
+                  <div className="text-[10px] font-bold text-emerald-400">
+                    v{KHARTOUM_GAME.version}
+                  </div>
+                  <div className="font-display font-extrabold text-xs text-white group-hover:text-emerald-300 transition-colors truncate">
+                    {lang === 'ar' ? 'الخرطوم' : KHARTOUM_GAME.shortTitle}
+                  </div>
+                </div>
+                <ArrowIcon className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-400 transition-colors shrink-0" />
               </a>
             </div>
           </motion.div>

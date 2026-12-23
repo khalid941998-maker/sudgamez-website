@@ -7,6 +7,7 @@ import { Hero } from './components/Hero';
 import { GamesHub } from './components/GamesHub';
 import { OurGame } from './components/OurGame';
 import { FarrarShowcase } from './components/FarrarShowcase';
+import { KhartoumShowcase } from './components/KhartoumShowcase';
 import { About } from './components/About';
 import { ComingSoon } from './components/ComingSoon';
 import { Sponsors } from './components/Sponsors';
@@ -39,6 +40,9 @@ const AppShell: React.FC = () => {
 
         {/* 4b & 5. FARRAR Individual Showcase + Screenshot Gallery */}
         <FarrarShowcase onOpenApkModal={() => setApkModalGame('farrar')} />
+
+        {/* 4c. Khartoum: A City That Never Stops Beating Showcase + Screenshot Gallery */}
+        <KhartoumShowcase onOpenApkModal={() => setApkModalGame('khartoum')} />
 
         {/* 6. About SUDGAMEZ */}
         <About />

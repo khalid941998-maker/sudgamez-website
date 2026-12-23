@@ -1,5 +1,5 @@
 export type Language = 'ar' | 'en';
-export type GameId = 'billi' | 'farrar';
+export type GameId = 'billi' | 'farrar' | 'khartoum';
 
 export interface LocalizedText {
   ar: string;
@@ -50,6 +50,9 @@ export const BILLI_APK_DOWNLOAD_URL =
 export const FARRAR_APK_DOWNLOAD_URL =
   'https://github.com/khalid941998-maker/sudgamez-website/releases/download/farrar-v1.0.1/farrar-1.0.1.apk';
 
+export const KHARTOUM_APK_DOWNLOAD_URL =
+  'https://pmrvhyjqrqtptwanzfix.supabase.co/storage/v1/object/public/khartoum-releases/khartoum-1.0.0.apk';
+
 export interface GameScreenshot {
   url: string;
   title: LocalizedText;
@@ -75,12 +78,12 @@ export const STUDIO_DETAILS = {
     ar: {
       title: 'SUDGAMEZ | استوديو سوداني مستقل لتطوير الألعاب',
       description:
-        'الموقع الرسمي لاستوديو SUDGAMEZ، استوديو سوداني مستقل لتطوير ألعاب الأندرويد. اكتشف لعبتي BILLI – تحدي البِلّي السوداني وFARRAR: The Great Escape (فِرّار).',
+        'الموقع الرسمي لاستوديو SUDGAMEZ، استوديو سوداني مستقل لتطوير ألعاب الأندرويد. اكتشف BILLI وFARRAR و«الخرطوم: عاصمة بتنبض».',
     },
     en: {
       title: 'SUDGAMEZ | Independent Game Development',
       description:
-        'Official website of SUDGAMEZ, an independent game development studio from Sudan. Discover and download BILLI and FARRAR: The Great Escape for Android.',
+        'Official website of SUDGAMEZ, an independent game development studio from Sudan. Discover and download BILLI, FARRAR: The Great Escape, and Khartoum: A City That Never Stops Beating on Android.',
     },
   },
   descriptor: {
@@ -123,8 +126,8 @@ export const STUDIO_DETAILS = {
       en: 'Official SUDGAMEZ Android Releases',
     },
     subtitle: {
-      ar: 'عنوانان مستقلان بشخصية سودانية واضحة — استكشف التفاصيل أو حمّل ملف Android APK مباشرة.',
-      en: 'Two distinct independent Android titles crafted by SUDGAMEZ—explore full details, galleries, and direct APK downloads.',
+      ar: 'ألعاب سودانية مستقلة بهوية واضحة — استكشف التفاصيل أو حمّل ملف Android APK مباشرة.',
+      en: 'Independent Android titles crafted by SUDGAMEZ—explore full details, galleries, and direct APK downloads.',
     },
   },
   aboutKicker: {
@@ -524,6 +527,103 @@ export const FARRAR_GAME = {
       alt: {
         ar: 'لقطة لعب من شوارع الحي في لعبة فِرّار: الهروب الكبير',
         en: 'FARRAR: The Great Escape neighborhood street gameplay screenshot',
+      },
+    },
+  ] as GameScreenshot[],
+};
+
+export const KHARTOUM_GAME = {
+  id: 'khartoum' as GameId,
+  title: {
+    ar: 'الخرطوم: عاصمة بتنبض',
+    en: 'Khartoum: A City That Never Stops Beating',
+  },
+  shortTitle: 'Khartoum',
+  arabicName: 'الخرطوم: عاصمة بتنبض',
+  fullEnglishName: 'Khartoum: A City That Never Stops Beating',
+  subtitle: {
+    ar: 'محاكاة بناء وإدارة مدينة ثلاثية الأبعاد',
+    en: '3D City Building & Management Simulation',
+  },
+  developer: 'SUDGAMEZ',
+  platform: 'Android',
+  packageName: 'com.sudgamez.khartoum',
+  version: '1.0.0',
+  priceLabel: {
+    ar: 'مجانية · FREE',
+    en: 'FREE',
+  },
+  iconUrl: getAssetPath('assets/aistudio/IMG-20261223-WA0004_123ed403.webp'),
+  apkDownloadUrl: KHARTOUM_APK_DOWNLOAD_URL,
+  apkFileName: 'khartoum-1.0.0.apk',
+  // Exact confirmed descriptions provided by the user
+  description: {
+    en: 'Build, manage and experience Khartoum in a living 3D city simulation. Explore the capital and discover its localities.',
+    ar: 'ابنِ الخرطوم وأدر مدينتها في تجربة ثلاثية الأبعاد. استكشف العاصمة واكتشف محلياتها.',
+  },
+  screenshots: [
+    {
+      url: getAssetPath('assets/aistudio/Screenshot_2026-12-23-12-52-27-371_com.sudgamez.khartoum_02c2fd19.jpg'),
+      shortLabel: { ar: 'العاصمة والنيلين', en: 'Title & Nile Confluence' },
+      title: {
+        ar: 'الخرطوم: عاصمة بتنبض – شاشة البداية',
+        en: 'Khartoum: A City That Never Stops Beating – Start Screen',
+      },
+      caption: {
+        ar: 'نظرة ثلاثية الأبعاد على ضفاف النيلين وجزيرة توتي مع واجهة البدء العربية والإنجليزية.',
+        en: '3D aerial view over the confluence of the Niles and Tuti Island on the start screen.',
+      },
+      alt: {
+        ar: 'لقطة الشاشة الرئيسية للعبة الخرطوم: عاصمة بتنبض',
+        en: 'Khartoum: A City That Never Stops Beating start screen screenshot',
+      },
+    },
+    {
+      url: getAssetPath('assets/aistudio/Screenshot_2026-12-23-12-52-37-206_com.sudgamez.khartoum_d909fb67.jpg'),
+      shortLabel: { ar: 'كبري توتي والوسط', en: 'Tuti Bridge & Landmarks' },
+      title: {
+        ar: 'ضفاف النيلين وكبري توتي والمعالم',
+        en: 'Tuti Bridge & Iconic City Landmarks',
+      },
+      caption: {
+        ar: 'استعراض المعالم البارزة وحركة المرور في قلب الخرطوم مع أدوات البناء والخريطة.',
+        en: 'Daytime 3D city view featuring Tuti Bridge, landmarks, traffic, and build tools.',
+      },
+      alt: {
+        ar: 'لقطة لعب من كبري توتي ووسط الخرطوم في لعبة الخرطوم: عاصمة بتنبض',
+        en: 'Khartoum 3D simulation daytime Tuti Bridge screenshot',
+      },
+    },
+    {
+      url: getAssetPath('assets/aistudio/Screenshot_2026-12-23-12-52-44-744_com.sudgamez.khartoum_47ef124a.jpg'),
+      shortLabel: { ar: 'الليل والجسور', en: 'Night View & Bridges' },
+      title: {
+        ar: 'أجواء المساء وإدارة المحليات والجسور',
+        en: 'Night City Lights, Bridges & Localities',
+      },
+      caption: {
+        ar: 'إضاءة ليلية لكبري أم درمان وكبري الإنقاذ وإدارة خدمات المحليات.',
+        en: 'Nighttime skyline showing Omdurman Bridge, Al-Ingaz Bridge, and locality management.',
+      },
+      alt: {
+        ar: 'لقطة لعب ليلية لمدينة الخرطوم وجسورها في لعبة الخرطوم: عاصمة بتنبض',
+        en: 'Khartoum nighttime 3D city and bridges screenshot',
+      },
+    },
+    {
+      url: getAssetPath('assets/aistudio/Screenshot_2026-12-23-12-52-54-059_com.sudgamez.khartoum_aa324079.jpg'),
+      shortLabel: { ar: 'الأحياء والتخطيط', en: 'Districts & Urban Blocks' },
+      title: {
+        ar: 'تخطيط الأحياء السكنية والشوارع',
+        en: 'Residential Districts & Street Grid',
+      },
+      caption: {
+        ar: 'بناء وتوسيع المجمعات السكنية والطرق مع متابعة السكان ومؤشرات المدينة.',
+        en: 'Develop residential neighborhoods and urban streets while managing city indicators.',
+      },
+      alt: {
+        ar: 'لقطة تخطيط الأحياء والشوارع في لعبة الخرطوم: عاصمة بتنبض',
+        en: 'Khartoum urban blocks and residential planning screenshot',
       },
     },
   ] as GameScreenshot[],

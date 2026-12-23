@@ -60,6 +60,9 @@ export const Footer: React.FC = () => {
             <a href="#farrar" className="hover:text-amber-400 transition-colors">
               {lang === 'ar' ? 'فِرّار (FARRAR)' : 'FARRAR'}
             </a>
+            <a href="#khartoum" className="hover:text-amber-400 transition-colors">
+              {lang === 'ar' ? 'الخرطوم' : 'Khartoum'}
+            </a>
             <a href="#about" className="hover:text-amber-400 transition-colors">
               {lang === 'ar' ? 'عن الاستوديو' : 'About'}
             </a>
