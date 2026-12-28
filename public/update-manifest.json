@@ -1,0 +1,14 @@
+
+{
+  "latestVersion": "1.0.0",
+  "latestVersionCode": 1,
+  "minSupportedVersion": "1.0.0",
+  "minSupportedVersionCode": 1,
+  "releaseDate": "2026-12-28",
+  "apkUrl": "https://vffzcbpkcfghzomqaydu.supabase.co/storage/v1/object/public/roshetta-releases/roshetta-1.0.0.apk",
+  "releaseNotes": {
+    "en": "Initial release of على السريع.",
+    "ar": "الإصدار الأول من تطبيق على السريع."
+  },
+  "mandatory": false
+}
