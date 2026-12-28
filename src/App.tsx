@@ -1,80 +1,71 @@
-import React, { useState } from 'react';
-import { MotionConfig } from 'motion/react';
+import React, { useEffect, useState } from 'react';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
-import { GameId } from './data/content';
+import { GAMES, GameId } from './data/content';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { GamesHub } from './components/GamesHub';
-import { OurGame } from './components/OurGame';
-import { FarrarShowcase } from './components/FarrarShowcase';
-import { KhartoumShowcase } from './components/KhartoumShowcase';
-import { About } from './components/About';
-import { ComingSoon } from './components/ComingSoon';
-import { Sponsors } from './components/Sponsors';
-import { Contact } from './components/Contact';
+import { StoreGrid } from './components/StoreGrid';
+import { GameDetail } from './components/GameDetail';
 import { Footer } from './components/Footer';
-import { ApkModal } from './components/ApkModal';
+
+function parseGameIdFromHash(): GameId | null {
+  const hash = window.location.hash.replace(/^#/, '').toLowerCase();
+  if (hash === 'billi' || hash === 'farrar' || hash === 'khartoum') {
+    return hash;
+  }
+  return null;
+}
 
 const AppShell: React.FC = () => {
   const { dir } = useLanguage();
-  const [apkModalGame, setApkModalGame] = useState<GameId | null>(null);
+  const [activeGameId, setActiveGameId] = useState<GameId | null>(() =>
+    parseGameIdFromHash()
+  );
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setActiveGameId(parseGameIdFromHash());
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const handleSelectGame = (gameId: GameId | null) => {
+    setActiveGameId(gameId);
+    if (gameId) {
+      window.history.replaceState(null, '', `#${gameId}`);
+    } else if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const activeGame = activeGameId
+    ? GAMES.find((game) => game.id === activeGameId) ?? null
+    : null;
 
   return (
     <div
       dir={dir}
-      className="min-h-screen bg-[#050a14] text-slate-100 font-body selection:bg-amber-400 selection:text-slate-950 flex flex-col"
+      className="min-h-screen bg-[#0b0f17] text-slate-100 selection:bg-emerald-500 selection:text-slate-950 flex flex-col"
     >
-      {/* Navigation */}
-      <Navbar />
+      <Navbar activeGameId={activeGameId} onSelectGame={handleSelectGame} />
 
-      {/* Main Content */}
       <main className="flex-1">
-        {/* 1. SUDGAMEZ Hero Section */}
-        <Hero />
-
-        {/* 2 & 3. Independent Game Development Intro + Our Games (BILLI & FARRAR) */}
-        <GamesHub onOpenApkModal={(gameId) => setApkModalGame(gameId)} />
-
-        {/* 4a. BILLI Individual Showcase */}
-        <OurGame onOpenApkModal={() => setApkModalGame('billi')} />
-
-        {/* 4b & 5. FARRAR Individual Showcase + Screenshot Gallery */}
-        <FarrarShowcase onOpenApkModal={() => setApkModalGame('farrar')} />
-
-        {/* 4c. Khartoum: A City That Never Stops Beating Showcase + Screenshot Gallery */}
-        <KhartoumShowcase onOpenApkModal={() => setApkModalGame('khartoum')} />
-
-        {/* 6. About SUDGAMEZ */}
-        <About />
-
-        {/* Upcoming Games */}
-        <ComingSoon />
-
-        {/* Sponsors & Partners */}
-        <Sponsors />
-
-        {/* 7. Contact Section */}
-        <Contact />
+        {activeGame ? (
+          <GameDetail game={activeGame} onBack={() => handleSelectGame(null)} />
+        ) : (
+          <StoreGrid onSelectGame={handleSelectGame} />
+        )}
       </main>
 
-      {/* 8. Footer */}
-      <Footer />
-
-      {/* Android APK Release / Info Modal */}
-      <ApkModal
-        gameId={apkModalGame}
-        onClose={() => setApkModalGame(null)}
-      />
+      <Footer onSelectGame={handleSelectGame} />
     </div>
   );
 };
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <LanguageProvider>
-        <AppShell />
-      </LanguageProvider>
-    </MotionConfig>
+    <LanguageProvider>
+      <AppShell />
+    </LanguageProvider>
   );
 }

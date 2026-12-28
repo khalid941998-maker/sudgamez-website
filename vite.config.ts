@@ -35,6 +35,11 @@ export default defineConfig(() => {
               });
             }
           }
+          // Skip uploading the unreferenced 14MB raw originals; the app serves assets/opt/*.webp
+          const distRawOriginals = path.resolve(distDir, 'assets/aistudio');
+          if (fs.existsSync(distRawOriginals)) {
+            fs.rmSync(distRawOriginals, {recursive: true, force: true});
+          }
         },
       },
     ],

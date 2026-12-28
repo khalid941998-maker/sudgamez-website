@@ -1,14 +1,13 @@
-
 {
-  "latestVersion": "1.0.0",
-  "latestVersionCode": 1,
+  "latestVersion": "1.0.1",
+  "latestVersionCode": 2,
   "minSupportedVersion": "1.0.0",
   "minSupportedVersionCode": 1,
   "releaseDate": "2026-12-28",
-  "apkUrl": "https://vffzcbpkcfghzomqaydu.supabase.co/storage/v1/object/public/roshetta-releases/roshetta-1.0.0.apk",
+  "apkUrl": "https://vffzcbpkcfghzomqaydu.supabase.co/storage/v1/object/public/roshetta-releases/roshetta-1.0.1.apk",
   "releaseNotes": {
-    "en": "Initial release of على السريع.",
-    "ar": "الإصدار الأول من تطبيق على السريع."
+    "en": "Improved navigation and restored condition list scroll position.",
+    "ar": "تحسين التنقل داخل التطبيق وحل مشكلة الرجوع إلى موضع الحالة السابق."
   },
   "mandatory": false
 }
