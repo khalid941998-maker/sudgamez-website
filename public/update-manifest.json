@@ -1,13 +1,13 @@
 {
-  "latestVersion": "1.0.1",
-  "latestVersionCode": 2,
+  "latestVersion": "1.0.2",
+  "latestVersionCode": 3,
   "minSupportedVersion": "1.0.0",
   "minSupportedVersionCode": 1,
-  "releaseDate": "2026-12-28",
-  "apkUrl": "https://vffzcbpkcfghzomqaydu.supabase.co/storage/v1/object/public/roshetta-releases/roshetta-1.0.1.apk",
+  "releaseDate": "2026-12-29",
+  "apkUrl": "https://vffzcbpkcfghzomqaydu.supabase.co/storage/v1/object/public/roshetta-releases/roshetta-1.0.2.apk",
   "releaseNotes": {
-    "en": "Improved navigation and restored condition list scroll position.",
-    "ar": "تحسين التنقل داخل التطبيق وحل مشكلة الرجوع إلى موضع الحالة السابق."
+    "ar": "تحسينات شاملة لسلامة المحتوى الطبي، إخفاء البنود غير المكتملة أو المتعارضة، إضافة إخلاء مسؤولية سريري واضح، وإزالة شعار SUDGAMEZ من الشريط العلوي.",
+    "en": "Evidence-based medication safety cleanup, removal of incomplete or contradictory prescribing rows, concise clinical reference disclaimer, and removal of the header SUDGAMEZ badge."
   },
   "mandatory": false
 }
