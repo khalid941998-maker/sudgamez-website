@@ -1,5 +1,7 @@
 export type Language = 'ar' | 'en';
-export type GameId = 'billi' | 'farrar' | 'khartoum';
+export type AppSection = 'medical' | 'games';
+export type AppId = 'roshetta' | 'khartoum' | 'farrar' | 'billi';
+export type GameId = AppId;
 
 export interface LocalizedText {
   ar: string;
@@ -31,6 +33,9 @@ export function getSafeHttpsUrl(rawUrl: string): string {
   }
 }
 
+export const ROSHETTA_APK_DOWNLOAD_URL =
+  'https://vffzcbpkcfghzomqaydu.supabase.co/storage/v1/object/public/roshetta-releases/roshetta-1.0.3.apk';
+
 export const BILLI_APK_DOWNLOAD_URL =
   'https://pmrvhyjqrqtptwanzfix.supabase.co/storage/v1/object/public/billi-releases/billi-1.0.apk';
 
@@ -40,7 +45,7 @@ export const FARRAR_APK_DOWNLOAD_URL =
 export const KHARTOUM_APK_DOWNLOAD_URL =
   'https://pmrvhyjqrqtptwanzfix.supabase.co/storage/v1/object/public/khartoum-releases/khartoum-1.0.0.apk';
 
-export interface GameScreenshot {
+export interface AppScreenshot {
   thumbUrl: string;
   url: string;
   shortLabel: LocalizedText;
@@ -49,13 +54,16 @@ export interface GameScreenshot {
   alt: LocalizedText;
 }
 
-export interface GameMode {
+export type GameScreenshot = AppScreenshot;
+
+export interface AppFeature {
   name: LocalizedText;
   detail: LocalizedText;
 }
 
-export interface GameListing {
-  id: GameId;
+export interface AppListing {
+  id: AppId;
+  section: AppSection;
   title: LocalizedText;
   shortTitle: string;
   secondaryTitle: LocalizedText;
@@ -71,9 +79,12 @@ export interface GameListing {
   apkDownloadUrl: string;
   apkFileName: string;
   facebookUrl?: string;
-  modes?: GameMode[];
-  screenshots: GameScreenshot[];
+  featuresLabel?: LocalizedText;
+  modes?: AppFeature[];
+  screenshots: AppScreenshot[];
 }
+
+export type GameListing = AppListing;
 
 export const STUDIO_DETAILS = {
   brandName: 'SUDGAMEZ',
@@ -84,23 +95,23 @@ export const STUDIO_DETAILS = {
   billiFacebookUrl: 'https://www.facebook.com/share/19HHzrf2pn/',
   seo: {
     ar: {
-      title: 'SUDGAMEZ | متجر ألعاب أندرويد مستقل',
+      title: 'SUDGAMEZ | تطبيقات طبية وألعاب أندرويد',
       description:
-        'الموقع الرسمي لاستوديو SUDGAMEZ، استوديو سوداني مستقل لتطوير ألعاب الأندرويد. اكتشف BILLI وFARRAR و«الخرطوم: عاصمة بتنبض».',
+        'الموقع الرسمي لاستوديو SUDGAMEZ لتطبيقات الأندرويد الطبية والألعاب المستقلة: على السريع، الخرطوم، فِرّار، وBILLI.',
     },
     en: {
-      title: 'SUDGAMEZ | Independent Game Development',
+      title: 'SUDGAMEZ | Medical Apps & Android Games',
       description:
-        'Official website of SUDGAMEZ, an independent game development studio from Sudan. Discover and download BILLI, FARRAR: The Great Escape, and Khartoum: A City That Never Stops Beating on Android.',
+        'Official SUDGAMEZ store for independent Android medical apps and games: على السريع, Khartoum, FARRAR, and BILLI.',
     },
   },
   descriptor: {
-    ar: 'استوديو سوداني مستقل لتطوير الألعاب',
-    en: 'Independent Game Development from Sudan',
+    ar: 'تطبيقات طبية وألعاب أندرويد مستقلة من السودان',
+    en: 'Independent Medical Apps & Android Games from Sudan',
   },
   about: {
-    ar: 'SUDGAMEZ استوديو مستقل من السودان نطوّر ألعاب أندرويد خفيفة وسريعة مستوحاة من ثقافتنا وروح المنافسة. نرحّب أيضاً بالتعاون والرعاية والإعلانات مع الشركات والعلامات التجارية.',
-    en: 'SUDGAMEZ is an independent studio from Sudan building lightweight, responsive Android games inspired by our culture. We also welcome partnerships and sponsorships from brands and businesses.',
+    ar: 'SUDGAMEZ استوديو مستقل من السودان نطوّر تطبيقات طبية عملية وألعاب أندرويد خفيفة وسريعة. نرحّب أيضاً بالتعاون والرعاية والإعلانات مع الشركات والعلامات التجارية.',
+    en: 'SUDGAMEZ is an independent studio from Sudan building practical medical apps and lightweight Android games. We also welcome partnerships and sponsorships from brands and businesses.',
   },
   copyright: {
     ar: '© 2026 SUDGAMEZ – جميع الحقوق محفوظة.',
@@ -118,9 +129,173 @@ export const STUDIO_DETAILS = {
   ],
 };
 
-export const GAMES: GameListing[] = [
+export const APPS_CATALOG: AppListing[] = [
+  {
+    id: 'roshetta',
+    section: 'medical',
+    title: {
+      ar: 'على السريع',
+      en: 'على السريع · Quick Clinical Reference',
+    },
+    shortTitle: 'على السريع',
+    secondaryTitle: {
+      ar: 'مرجع طبي سريع للوصفات والجرعات',
+      en: 'Ala Al-Saree’ · Clinical Prescribing Guide',
+    },
+    category: {
+      ar: 'طب وصحة',
+      en: 'Medical',
+    },
+    shortSummary: {
+      ar: 'مرجع طبي سريع ومرتب حسب الحالات السريرية لجرعات الأدوية للبالغين والأطفال والحمل مع تنبيهات السلامة والاحتياطات.',
+      en: 'Fast, condition-indexed clinical prescribing reference with Adult, Pediatrics, Pregnancy dosing and safety precautions.',
+    },
+    descriptionParagraphs: [
+      {
+        ar: 'تطبيق «على السريع» مرجع طبي عملي وخفيف على أندرويد صُمّم لتسهيل الوصول السريع إلى بروتوكولات الوصفات الطبية والجرعات اليومية مرتبة أبجدياً حسب الحالة السريرية.',
+        en: 'على السريع is a clean, lightweight clinical reference app for Android designed for quick lookup of alphabetically indexed conditions and structured medication regimens.',
+      },
+      {
+        ar: 'يتضمن عرضاً واضحاً لجرعات البالغين والأطفال وإرشادات الحمل وموانع الاستعمال والاحتياطات السريرية، مع قائمة مفضلة لسرعة الرجوع إلى الحالات المتكررة.',
+        en: 'Features structured Adult, Pediatrics, and Pregnancy dosing alongside contraindications, precautions, and quick-access favorites for common conditions.',
+      },
+    ],
+    developer: 'SUDGAMEZ',
+    platform: 'Android',
+    version: '1.0.3',
+    packageName: 'com.sudgamez.roshetta',
+    priceLabel: {
+      ar: 'مجاني',
+      en: 'FREE',
+    },
+    iconUrl: getAssetPath('assets/opt/roshetta-icon.webp'),
+    apkDownloadUrl: ROSHETTA_APK_DOWNLOAD_URL,
+    apkFileName: 'roshetta-1.0.3.apk',
+    featuresLabel: {
+      ar: 'أقسام ومزايا التطبيق',
+      en: 'Key Sections',
+    },
+    modes: [
+      {
+        name: { ar: 'فهرس الحالات الطبية', en: 'Indexed Conditions' },
+        detail: {
+          ar: 'تصفح مرتب وسريع للحالات السريرية في مختلف التخصصات مع حفظ آخر موضع تصفح.',
+          en: 'Alphabetically organized clinical conditions across specialties with preserved scroll position.',
+        },
+      },
+      {
+        name: { ar: 'جرعات البالغين والأطفال', en: 'Adult & Pediatrics Dosing' },
+        detail: {
+          ar: 'تفاصيل التركيز، الجرعة، وطريقة الإعطاء للبالغين والأطفال بوضوح تام.',
+          en: 'Clear concentration, weight-based and standard regimens separated for Adult and Pediatric care.',
+        },
+      },
+      {
+        name: { ar: 'الحمل وموانع الاستعمال', en: 'Pregnancy & Precautions' },
+        detail: {
+          ar: 'تنبيهات صريحة لخيارات الحمل والاحتياطات الدوائية وسلامة الوصفات.',
+          en: 'Dedicated Pregnancy guidance, contraindications, and evidence-based medication precautions.',
+        },
+      },
+      {
+        name: { ar: 'المفضلة والرجوع السريع', en: 'Favorites & Quick Access' },
+        detail: {
+          ar: 'احفظ الحالات الأكثر استخداماً وافتحها بلمسة واحدة في أي وقت.',
+          en: 'Bookmark frequently referenced conditions for single-tap lookup during practice.',
+        },
+      },
+    ],
+    screenshots: [
+      {
+        thumbUrl: getAssetPath('assets/opt/roshetta-1-sm.webp'),
+        url: getAssetPath('assets/opt/roshetta-1-lg.webp'),
+        shortLabel: { ar: 'بروتوكول الربو الحاد', en: 'Acute Asthma Regimen' },
+        title: {
+          ar: 'على السريع – عرض الحالة والجرعات',
+          en: 'على السريع – Condition Dosing View',
+        },
+        caption: {
+          ar: 'صفحة علاج نوبة الربو الحادة للبالغين والأطفال مع الجرعات والتركيزات ومستوى الأكسجين.',
+          en: 'Acute asthma exacerbation management across Adult and Pediatrics with clear dosages.',
+        },
+        alt: {
+          ar: 'لقطة شاشة بروتوكول الربو الحاد في تطبيق على السريع',
+          en: 'Acute asthma exacerbation dosing screenshot in على السريع',
+        },
+      },
+      {
+        thumbUrl: getAssetPath('assets/opt/roshetta-2-sm.webp'),
+        url: getAssetPath('assets/opt/roshetta-2-lg.webp'),
+        shortLabel: { ar: 'فهرس الحالات', en: 'Conditions Index' },
+        title: {
+          ar: 'فهرس الحالات السريرية المرتب',
+          en: 'Alphabetical Conditions Directory',
+        },
+        caption: {
+          ar: 'قائمة واضحة ومفهرسة تتيح الانتقال المباشر إلى أي حالة سريرية.',
+          en: 'Clean numbered directory for rapid navigation across medical conditions.',
+        },
+        alt: {
+          ar: 'لقطة شاشة فهرس الحالات الطبية في تطبيق على السريع',
+          en: 'Alphabetical conditions index list screenshot',
+        },
+      },
+      {
+        thumbUrl: getAssetPath('assets/opt/roshetta-3-sm.webp'),
+        url: getAssetPath('assets/opt/roshetta-3-lg.webp'),
+        shortLabel: { ar: 'الأطفال والحمل', en: 'Pediatrics & Pregnancy' },
+        title: {
+          ar: 'جرعات الأطفال وإرشادات الحمل والاحتياطات',
+          en: 'Pediatrics, Pregnancy & Precautions',
+        },
+        caption: {
+          ar: 'فصل واضح بين خيارات الأطفال والحمل مع إبراز موانع الاستعمال والاحتياطات.',
+          en: 'Separated Pediatrics and Pregnancy regimens paired with explicit contraindication warnings.',
+        },
+        alt: {
+          ar: 'لقطة شاشة جرعات الأطفال والحمل والاحتياطات في على السريع',
+          en: 'Pediatrics, pregnancy, and precautions screenshot',
+        },
+      },
+      {
+        thumbUrl: getAssetPath('assets/opt/roshetta-4-sm.webp'),
+        url: getAssetPath('assets/opt/roshetta-4-lg.webp'),
+        shortLabel: { ar: 'أمراض القلب', en: 'Cardiovascular Protocol' },
+        title: {
+          ar: 'بروتوكولات أمراض القلب والأوعية',
+          en: 'Cardiovascular Diseases – Acute Rheumatic Fever',
+        },
+        caption: {
+          ar: 'جرعات الحمى الروماتيزمية الحادة للبالغين والأطفال مع معايير الإحالة.',
+          en: 'Acute rheumatic fever dosing alongside referral and bed rest clinical notes.',
+        },
+        alt: {
+          ar: 'لقطة شاشة بروتوكول الحمى الروماتيزمية في تطبيق على السريع',
+          en: 'Cardiovascular acute rheumatic fever screenshot',
+        },
+      },
+      {
+        thumbUrl: getAssetPath('assets/opt/roshetta-5-sm.webp'),
+        url: getAssetPath('assets/opt/roshetta-5-lg.webp'),
+        shortLabel: { ar: 'متابعة القائمة', en: 'Full Directory Browse' },
+        title: {
+          ar: 'استعراض شامل للحالات الطبية',
+          en: 'Comprehensive Conditions List',
+        },
+        caption: {
+          ar: 'تغطية واسعة لحالات الطوارئ والأمراض الباطنية والأطفال والجلدية.',
+          en: 'Broad coverage spanning acute care, internal medicine, pediatrics, and dermatology.',
+        },
+        alt: {
+          ar: 'لقطة شاشة استعراض قائمة الحالات في تطبيق على السريع',
+          en: 'Extended conditions list screenshot',
+        },
+      },
+    ],
+  },
   {
     id: 'khartoum',
+    section: 'games',
     title: {
       ar: 'الخرطوم: عاصمة بتنبض',
       en: 'Khartoum: A City That Never Stops Beating',
@@ -232,6 +407,7 @@ export const GAMES: GameListing[] = [
   },
   {
     id: 'farrar',
+    section: 'games',
     title: {
       ar: 'فِرّار: الهروب الكبير',
       en: 'FARRAR: The Great Escape',
@@ -339,6 +515,7 @@ export const GAMES: GameListing[] = [
   },
   {
     id: 'billi',
+    section: 'games',
     title: {
       ar: 'BILLI – تحدي البِلّي السوداني',
       en: 'BILLI – Sudanese Marble Duel',
@@ -378,6 +555,10 @@ export const GAMES: GameListing[] = [
     apkDownloadUrl: BILLI_APK_DOWNLOAD_URL,
     apkFileName: 'billi-1.0.apk',
     facebookUrl: 'https://www.facebook.com/share/19HHzrf2pn/',
+    featuresLabel: {
+      ar: 'أوضاع اللعب',
+      en: 'Game modes',
+    },
     modes: [
       {
         name: { ar: 'فردي', en: 'Solo' },
@@ -463,3 +644,7 @@ export const GAMES: GameListing[] = [
     ],
   },
 ];
+
+export const MEDICAL_APPS = APPS_CATALOG.filter((app) => app.section === 'medical');
+export const GAME_APPS = APPS_CATALOG.filter((app) => app.section === 'games');
+export const GAMES = APPS_CATALOG;

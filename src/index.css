@@ -22,6 +22,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Crisp subtle top radial sheen for App Store header */
+.store-backdrop {
+  background-image: radial-gradient(ellipse 75% 45% at 50% 0%, rgba(16, 185, 129, 0.08), transparent 70%);
+}
+
 /* Crisp thin scrollbar for screenshot strips */
 .strip-scroll {
   scrollbar-width: thin;

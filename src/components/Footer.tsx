@@ -1,13 +1,13 @@
 import React from 'react';
 import { ArrowUp } from 'lucide-react';
-import { GameId, STUDIO_DETAILS } from '../data/content';
+import { AppId, STUDIO_DETAILS } from '../data/content';
 import { useLanguage } from '../context/LanguageContext';
 
 interface FooterProps {
-  onSelectGame: (gameId: GameId | null) => void;
+  onSelectApp: (appId: AppId | null) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onSelectGame }) => {
+export const Footer: React.FC<FooterProps> = ({ onSelectApp }) => {
   const { lang } = useLanguage();
 
   return (
@@ -18,28 +18,35 @@ export const Footer: React.FC<FooterProps> = ({ onSelectGame }) => {
         <div className="flex flex-wrap items-center justify-center gap-4">
           <button
             type="button"
-            onClick={() => onSelectGame(null)}
+            onClick={() => onSelectApp(null)}
             className="hover:text-white cursor-pointer transition-colors"
           >
             {lang === 'ar' ? 'المتجر' : 'Store'}
           </button>
           <button
             type="button"
-            onClick={() => onSelectGame('khartoum')}
+            onClick={() => onSelectApp('roshetta')}
+            className="hover:text-cyan-400 cursor-pointer transition-colors"
+          >
+            على السريع
+          </button>
+          <button
+            type="button"
+            onClick={() => onSelectApp('khartoum')}
             className="hover:text-white cursor-pointer transition-colors"
           >
             {lang === 'ar' ? 'الخرطوم' : 'Khartoum'}
           </button>
           <button
             type="button"
-            onClick={() => onSelectGame('farrar')}
+            onClick={() => onSelectApp('farrar')}
             className="hover:text-white cursor-pointer transition-colors"
           >
             {lang === 'ar' ? 'فِرّار' : 'FARRAR'}
           </button>
           <button
             type="button"
-            onClick={() => onSelectGame('billi')}
+            onClick={() => onSelectApp('billi')}
             className="hover:text-white cursor-pointer transition-colors"
           >
             BILLI

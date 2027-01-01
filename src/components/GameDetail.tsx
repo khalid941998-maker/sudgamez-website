@@ -6,12 +6,12 @@ import {
   ExternalLink,
   Maximize2,
 } from 'lucide-react';
-import { GameListing, getSafeHttpsUrl } from '../data/content';
+import { AppListing, getSafeHttpsUrl } from '../data/content';
 import { useLanguage } from '../context/LanguageContext';
 import { Lightbox } from './Lightbox';
 
 interface GameDetailProps {
-  game: GameListing;
+  game: AppListing;
   onBack: () => void;
 }
 
@@ -22,6 +22,15 @@ export const GameDetail: React.FC<GameDetailProps> = ({ game, onBack }) => {
   const safeApkUrl = getSafeHttpsUrl(game.apkDownloadUrl);
   const safeFacebookUrl = game.facebookUrl ? getSafeHttpsUrl(game.facebookUrl) : '';
   const BackIcon = isRtl ? ArrowRight : ArrowLeft;
+  const isMedical = game.section === 'medical';
+
+  const accentTextClass = isMedical ? 'text-cyan-400' : 'text-emerald-400';
+  const primaryBtnClass = isMedical
+    ? 'bg-cyan-500 hover:bg-cyan-400 text-slate-950'
+    : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950';
+  const shotBorderHoverClass = isMedical
+    ? 'hover:border-cyan-500/60'
+    : 'hover:border-emerald-500/60';
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
@@ -29,13 +38,15 @@ export const GameDetail: React.FC<GameDetailProps> = ({ game, onBack }) => {
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-emerald-400 cursor-pointer transition-colors"
+        className={`inline-flex items-center gap-2 text-sm font-semibold text-slate-300 ${
+          isMedical ? 'hover:text-cyan-400' : 'hover:text-emerald-400'
+        } cursor-pointer transition-colors`}
       >
         <BackIcon className="w-4 h-4 shrink-0" />
-        <span>{lang === 'ar' ? 'العودة إلى كل الألعاب' : 'Back to all games'}</span>
+        <span>{lang === 'ar' ? 'العودة إلى المتجر' : 'Back to store'}</span>
       </button>
 
-      {/* Play Store App Header */}
+      {/* App Store Header */}
       <section className="flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-6">
         <img
           src={game.iconUrl}
@@ -43,7 +54,7 @@ export const GameDetail: React.FC<GameDetailProps> = ({ game, onBack }) => {
           width={96}
           height={96}
           referrerPolicy="no-referrer"
-          className="w-22 h-22 sm:w-24 sm:h-24 rounded-2xl object-cover bg-[#131a26] shrink-0"
+          className="w-22 h-22 sm:w-24 sm:h-24 rounded-2xl object-cover bg-[#131a26] shrink-0 shadow-lg"
         />
 
         <div className="flex-1 min-w-0 space-y-3">
@@ -51,21 +62,29 @@ export const GameDetail: React.FC<GameDetailProps> = ({ game, onBack }) => {
             <h1 className="text-2xl sm:text-4xl font-bold text-white leading-tight text-balance">
               {game.title[lang]}
             </h1>
-            <div className="text-sm text-emerald-400 font-semibold">
+            <div className={`text-sm font-semibold ${accentTextClass}`}>
               {game.developer}
-              <span className="text-slate-500 mx-2" aria-hidden="true">·</span>
+              <span className="text-slate-500 mx-2" aria-hidden="true">
+                ·
+              </span>
               <span className="text-slate-300 font-normal">{game.secondaryTitle[lang]}</span>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-slate-300">
             <span>{game.category[lang]}</span>
-            <span className="text-slate-600" aria-hidden="true">·</span>
+            <span className="text-slate-600" aria-hidden="true">
+              ·
+            </span>
             <span>{game.platform}</span>
-            <span className="text-slate-600" aria-hidden="true">·</span>
+            <span className="text-slate-600" aria-hidden="true">
+              ·
+            </span>
             <span className="tabular-nums font-semibold">v{game.version}</span>
-            <span className="text-slate-600" aria-hidden="true">·</span>
-            <span className="text-emerald-400 font-bold">{game.priceLabel[lang]}</span>
+            <span className="text-slate-600" aria-hidden="true">
+              ·
+            </span>
+            <span className={`font-bold ${accentTextClass}`}>{game.priceLabel[lang]}</span>
           </div>
 
           {/* Primary Actions */}
@@ -75,7 +94,7 @@ export const GameDetail: React.FC<GameDetailProps> = ({ game, onBack }) => {
                 href={safeApkUrl}
                 download={game.apkFileName}
                 rel="noopener noreferrer"
-                className="min-h-[48px] px-7 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm sm:text-base flex items-center justify-center gap-2 whitespace-nowrap transition-colors"
+                className={`min-h-[48px] px-7 py-3 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 whitespace-nowrap transition-colors ${primaryBtnClass}`}
               >
                 <Download className="w-4 h-4 shrink-0" />
                 <span>
@@ -118,7 +137,7 @@ export const GameDetail: React.FC<GameDetailProps> = ({ game, onBack }) => {
               key={shot.thumbUrl}
               type="button"
               onClick={() => setLightboxIdx(idx)}
-              className="group relative shrink-0 w-44 sm:w-52 rounded-2xl overflow-hidden bg-[#131a26] border border-[#232f45] hover:border-emerald-500/60 snap-start cursor-pointer text-start transition-colors"
+              className={`group relative shrink-0 w-44 sm:w-52 rounded-2xl overflow-hidden bg-[#131a26] border border-[#232f45] ${shotBorderHoverClass} snap-start cursor-pointer text-start transition-colors`}
             >
               <div className="aspect-[9/19] w-full bg-[#0b0f17] overflow-hidden">
                 <img
@@ -145,10 +164,16 @@ export const GameDetail: React.FC<GameDetailProps> = ({ game, onBack }) => {
         </div>
       </section>
 
-      {/* About This Game */}
+      {/* About */}
       <section className="space-y-3 pt-6 border-t border-[#232f45]">
         <h2 className="text-lg font-bold text-white">
-          {lang === 'ar' ? 'عن هذه اللعبة' : 'About this game'}
+          {isMedical
+            ? lang === 'ar'
+              ? 'عن هذا التطبيق'
+              : 'About this app'
+            : lang === 'ar'
+            ? 'عن هذه اللعبة'
+            : 'About this game'}
         </h2>
         <div className="space-y-3 text-sm sm:text-base text-slate-200 leading-relaxed max-w-3xl">
           {game.descriptionParagraphs.map((paragraph, idx) => (
@@ -157,11 +182,15 @@ export const GameDetail: React.FC<GameDetailProps> = ({ game, onBack }) => {
         </div>
       </section>
 
-      {/* Game Modes (only when confirmed, e.g. BILLI) */}
+      {/* Features / Game Modes */}
       {game.modes && game.modes.length > 0 && (
         <section className="space-y-3 pt-6 border-t border-[#232f45]">
           <h2 className="text-lg font-bold text-white">
-            {lang === 'ar' ? 'أوضاع اللعب' : 'Game modes'}
+            {game.featuresLabel
+              ? game.featuresLabel[lang]
+              : lang === 'ar'
+              ? 'المميزات'
+              : 'Highlights'}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {game.modes.map((mode) => (
@@ -179,7 +208,7 @@ export const GameDetail: React.FC<GameDetailProps> = ({ game, onBack }) => {
         </section>
       )}
 
-      {/* App Info Table */}
+      {/* App Info */}
       <section className="space-y-3 pt-6 border-t border-[#232f45]">
         <h2 className="text-lg font-bold text-white">
           {lang === 'ar' ? 'معلومات التطبيق' : 'App info'}
@@ -201,11 +230,16 @@ export const GameDetail: React.FC<GameDetailProps> = ({ game, onBack }) => {
           </div>
           <div>
             <dt className="text-xs text-slate-400">{lang === 'ar' ? 'السعر' : 'Price'}</dt>
-            <dd className="font-semibold text-emerald-400 mt-0.5">{game.priceLabel[lang]}</dd>
+            <dd className={`font-semibold mt-0.5 ${accentTextClass}`}>
+              {game.priceLabel[lang]}
+            </dd>
           </div>
           <div className="col-span-2 sm:col-span-4">
             <dt className="text-xs text-slate-400">{lang === 'ar' ? 'اسم الحزمة' : 'Package'}</dt>
-            <dd dir="ltr" className="font-mono text-xs sm:text-sm text-slate-200 mt-0.5 text-start break-all">
+            <dd
+              dir="ltr"
+              className="font-mono text-xs sm:text-sm text-slate-200 mt-0.5 text-start break-all"
+            >
               {game.packageName}
             </dd>
           </div>
